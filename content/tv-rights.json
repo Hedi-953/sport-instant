@@ -1,0 +1,19 @@
+{
+  "_mode_d_emploi": "Une entrée par compétition. 'noms' : les noms possibles de la compétition (tels qu'ils apparaissent sur le site). Puis, pour chaque pays (FR, BE, CH, CA, MA, DZ, TN), la liste des chaînes. Mets * devant une chaîne gratuite. Ces chaînes s'affichent quand l'API n'en donne pas. Saison 2026-2027.",
+  "competitions": [
+    { "noms": ["Ligue 1", "Ligue 1 McDonald's", "Ligue 1 Uber Eats"], "FR": ["Ligue 1+"], "_source": "maxifoot.fr 06/08/2026 ; beIN Sports à partir de 2027-2028" },
+    { "noms": ["Ligue 2", "Ligue 2 BKT"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Coupe de France"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Premier League", "English Premier League"], "FR": ["Canal+"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Champions League", "UEFA Champions League", "Ligue des champions"], "FR": ["Canal+"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Europa League", "UEFA Europa League", "Ligue Europa"], "FR": ["Canal+"], "_source": "maxifoot.fr 06/08/2026 ; passe sur beIN Sports à partir de janvier 2027 (maxifoot.fr 08/12/2026)" },
+    { "noms": ["Conference League", "UEFA Conference League", "UEFA Europa Conference League", "Ligue Conférence"], "FR": ["Canal+"], "_source": "idem Ligue Europa" },
+    { "noms": ["La Liga", "LaLiga", "Liga"], "FR": ["DAZN", "Disney+"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Serie A"], "FR": ["DAZN"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Bundesliga"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["FA Cup"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["League Cup", "Carabao Cup", "EFL Cup"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
+    { "noms": ["Top 14"], "FR": ["Canal+", "Canal+ Sport"], "_source": "tv-direct.fr 06/11/2026" },
+    { "noms": ["NBA"], "FR": ["beIN Sports", "Prime Video", "NBA League Pass"], "_source": "sortiraparis.com 26/10/2026 ; sportcal.com (renouvellement beIN)" }
+  ]
+}
