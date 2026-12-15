@@ -8,6 +8,11 @@ Sans aucune configuration, le site tourne avec des **données d'exemple**. Chaqu
 
 ## 1. Mettre le site en ligne (gratuit pour commencer)
 
+> **Mode privé.** Par défaut, le site est fermé au public. Avant de cliquer sur « Deploy »,
+> ouvre « Environment Variables » et ajoute `SITE_PASSWORD` avec le mot de passe de ton choix.
+> Le navigateur le demandera (l'identifiant n'a pas d'importance). Le jour de l'ouverture,
+> ajoute `SITE_PUBLIC` = `true` et clique sur « Redeploy ».
+
 1. Crée un compte sur **github.com**, puis un dépôt privé nommé `sport-instant`.
    Sur la page du dépôt : « uploading an existing file », puis glisse tout le contenu de ce dossier.
 2. Crée un compte sur **vercel.com** en te connectant avec GitHub.
