@@ -10,8 +10,10 @@ export function middleware(req) {
   const auth = req.headers.get("authorization") || "";
   if (pass && auth.startsWith("Basic ")) {
     try {
-      const given = atob(auth.slice(6)).split(":").slice(1).join(":");
-      if (given === pass) {
+      const bin = atob(auth.slice(6).trim());
+      const raw = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+      const given = raw.slice(raw.indexOf(":") + 1);
+      if (given.trim() === pass.trim()) {
         const res = NextResponse.next();
         res.headers.set("X-Robots-Tag", "noindex, nofollow");
         return res;
