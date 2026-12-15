@@ -1,19 +1,277 @@
 {
   "_mode_d_emploi": "Une entrée par compétition. 'noms' : les noms possibles de la compétition (tels qu'ils apparaissent sur le site). Puis, pour chaque pays (FR, BE, CH, CA, MA, DZ, TN), la liste des chaînes. Mets * devant une chaîne gratuite. Ces chaînes s'affichent quand l'API n'en donne pas. Saison 2026-2027.",
   "competitions": [
-    { "noms": ["Ligue 1", "Ligue 1 McDonald's", "Ligue 1 Uber Eats"], "FR": ["Ligue 1+"], "_source": "maxifoot.fr 06/08/2026 ; beIN Sports à partir de 2027-2028" },
-    { "noms": ["Ligue 2", "Ligue 2 BKT"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Coupe de France"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Premier League", "English Premier League"], "FR": ["Canal+"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Champions League", "UEFA Champions League", "Ligue des champions"], "FR": ["Canal+"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Europa League", "UEFA Europa League", "Ligue Europa"], "FR": ["Canal+"], "_source": "maxifoot.fr 06/08/2026 ; passe sur beIN Sports à partir de janvier 2027 (maxifoot.fr 08/12/2026)" },
-    { "noms": ["Conference League", "UEFA Conference League", "UEFA Europa Conference League", "Ligue Conférence"], "FR": ["Canal+"], "_source": "idem Ligue Europa" },
-    { "noms": ["La Liga", "LaLiga", "Liga"], "FR": ["DAZN", "Disney+"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Serie A"], "FR": ["DAZN"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Bundesliga"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["FA Cup"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["League Cup", "Carabao Cup", "EFL Cup"], "FR": ["beIN Sports"], "_source": "maxifoot.fr 06/08/2026" },
-    { "noms": ["Top 14"], "FR": ["Canal+", "Canal+ Sport"], "_source": "tv-direct.fr 06/11/2026" },
-    { "noms": ["NBA"], "FR": ["beIN Sports", "Prime Video", "NBA League Pass"], "_source": "sortiraparis.com 26/10/2026 ; sportcal.com (renouvellement beIN)" }
+    {
+      "noms": [
+        "Ligue 1",
+        "Ligue 1 McDonald's",
+        "Ligue 1 Uber Eats"
+      ],
+      "FR": [
+        "Ligue 1+"
+      ],
+      "_source": "maxifoot.fr 06/08/2026 ; beIN Sports à partir de 2027-2028 ; MENA : beinsports.com 11/08/2026",
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ]
+    },
+    {
+      "noms": [
+        "Ligue 2",
+        "Ligue 2 BKT"
+      ],
+      "FR": [
+        "beIN Sports"
+      ],
+      "_source": "maxifoot.fr 06/08/2026"
+    },
+    {
+      "noms": [
+        "Coupe de France"
+      ],
+      "FR": [
+        "beIN Sports"
+      ],
+      "_source": "maxifoot.fr 06/08/2026"
+    },
+    {
+      "noms": [
+        "Premier League",
+        "English Premier League"
+      ],
+      "FR": [
+        "Canal+"
+      ],
+      "_source": "maxifoot.fr 06/08/2026 ; MENA : beinsports.com 11/08/2026 ; CA : matchcast.tv 14/06/2026",
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ],
+      "CA": [
+        "Fubo"
+      ]
+    },
+    {
+      "noms": [
+        "Champions League",
+        "UEFA Champions League",
+        "Ligue des champions"
+      ],
+      "FR": [
+        "Canal+"
+      ],
+      "_source": "maxifoot.fr 06/08/2026 ; MENA : beinsports.com 11/08/2026 ; BE : callmepower.be 03/09/2026 ; CH : swisscom.ch 30/04/2026 ; CA : insideworldfootball.com 10/09/2026",
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ],
+      "BE": [
+        "Pickx Sports",
+        "Play Sports",
+        "*RTL Play / VTM (matchs des clubs belges)"
+      ],
+      "CH": [
+        "blue Sport"
+      ],
+      "CA": [
+        "DAZN",
+        "OneSoccer"
+      ]
+    },
+    {
+      "noms": [
+        "Europa League",
+        "UEFA Europa League",
+        "Ligue Europa"
+      ],
+      "FR": [
+        "Canal+"
+      ],
+      "_source": "maxifoot.fr 06/08/2026 ; passe sur beIN Sports à partir de janvier 2027 (maxifoot.fr 08/12/2026) ; MENA : beinsports.com 11/08/2026 ; BE : callmepower.be 03/09/2026",
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ],
+      "BE": [
+        "Pickx Sports",
+        "Play Sports"
+      ],
+      "CA": [
+        "DAZN",
+        "OneSoccer"
+      ]
+    },
+    {
+      "noms": [
+        "Conference League",
+        "UEFA Conference League",
+        "UEFA Europa Conference League",
+        "Ligue Conférence"
+      ],
+      "FR": [
+        "Canal+"
+      ],
+      "_source": "idem Ligue Europa ; MENA : beinsports.com 11/08/2026 ; BE : callmepower.be 03/09/2026",
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ],
+      "BE": [
+        "Pickx Sports",
+        "Play Sports"
+      ]
+    },
+    {
+      "noms": [
+        "La Liga",
+        "LaLiga",
+        "Liga"
+      ],
+      "FR": [
+        "DAZN",
+        "Disney+"
+      ],
+      "_source": "maxifoot.fr 06/08/2026 ; MENA : beinsports.com 11/08/2026",
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ]
+    },
+    {
+      "noms": [
+        "Serie A"
+      ],
+      "FR": [
+        "DAZN"
+      ],
+      "_source": "maxifoot.fr 06/08/2026"
+    },
+    {
+      "noms": [
+        "Bundesliga"
+      ],
+      "FR": [
+        "beIN Sports"
+      ],
+      "_source": "maxifoot.fr 06/08/2026 ; CA : insideworldfootball.com 10/09/2026",
+      "CA": [
+        "OneSoccer"
+      ]
+    },
+    {
+      "noms": [
+        "FA Cup"
+      ],
+      "FR": [
+        "beIN Sports"
+      ],
+      "_source": "maxifoot.fr 06/08/2026"
+    },
+    {
+      "noms": [
+        "League Cup",
+        "Carabao Cup",
+        "EFL Cup"
+      ],
+      "FR": [
+        "beIN Sports"
+      ],
+      "_source": "maxifoot.fr 06/08/2026"
+    },
+    {
+      "noms": [
+        "Top 14"
+      ],
+      "FR": [
+        "Canal+",
+        "Canal+ Sport"
+      ],
+      "_source": "tv-direct.fr 06/11/2026"
+    },
+    {
+      "noms": [
+        "NBA"
+      ],
+      "FR": [
+        "beIN Sports",
+        "Prime Video",
+        "NBA League Pass"
+      ],
+      "_source": "sortiraparis.com 26/10/2026 ; sportcal.com (renouvellement beIN) ; CA : sportbusiness.com (TSN et Sportsnet jusqu'en 2036)",
+      "CA": [
+        "TSN",
+        "Sportsnet"
+      ]
+    },
+    {
+      "noms": [
+        "Jupiler Pro League",
+        "Pro League",
+        "First Division A"
+      ],
+      "BE": [
+        "DAZN"
+      ],
+      "_source": "callmepower.be 22/07/2026 (DAZN, aussi via Proximus, Orange, VOO, Telenet)"
+    },
+    {
+      "noms": [
+        "Super League",
+        "Credit Suisse Super League",
+        "Brack.ch Super League"
+      ],
+      "CH": [
+        "blue Sport"
+      ],
+      "_source": "bluewin.ch (blue Sport jusqu'en 2030)"
+    },
+    {
+      "noms": [
+        "Süper Lig",
+        "Super Lig",
+        "Trendyol Süper Lig"
+      ],
+      "MA": [
+        "beIN Sports MENA"
+      ],
+      "DZ": [
+        "beIN Sports MENA"
+      ],
+      "TN": [
+        "beIN Sports MENA"
+      ],
+      "_source": "beinsports.com 11/08/2026 (principales affiches)"
+    }
   ]
 }
