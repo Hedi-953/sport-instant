@@ -5,13 +5,16 @@ import { TvLine } from "./Tv";
 
 export default function MatchList({ matches }) {
   const [sport, setSport] = useState("Tous");
-  const sports = ["Tous", ...new Set(matches.map(m => m.s))];
+  // Le football reste toujours dans les filtres, même un jour sans match
+  const sports = ["Tous", ...new Set(["Football", ...matches.map(m => m.s)])];
+  const shown = matches.filter(m => sport === "Tous" || m.s === sport);
   return (
     <>
       <div className="chips" role="group" aria-label="Filtrer par sport">
         {sports.map(s => <button key={s} type="button" aria-pressed={s === sport} onClick={() => setSport(s)}>{s}</button>)}
       </div>
-      {matches.filter(m => sport === "Tous" || m.s === sport).map(m => {
+      {!shown.length && <p className="note">Aucun match de {sport.toLowerCase()} prévu pour le moment dans les compétitions suivies.</p>}
+      {shown.map(m => {
         const sc = m.sh != null;
         return (
           <article className="m" key={m.id}>
