@@ -44,8 +44,12 @@ On pourra l'automatiser quand les vraies données seront branchées.
 2. Ajoute `SPORTMONKS_TOKEN` dans Vercel.
 
 Le football passe alors en données réelles (scores, buteurs, compositions officielles, chaînes TV).
-Les autres sports restent en exemple : il faudra une API par sport (par ex. API-Sports couvre
-basket, rugby, handball, volley, MMA et F1), à brancher dans `lib/data.js`.
+Pour les autres sports (basket, rugby, handball, volley, MMA, Formule 1) :
+crée un compte sur **api-sports.io** (dashboard.api-football.com), copie ta clé et ajoute
+`APISPORTS_KEY` dans Vercel. Une seule clé sert pour tous les sports de ton abonnement.
+Avec le plan gratuit (environ 100 requêtes par jour et par sport), le site se met à jour toutes
+les 15 minutes. Avec un plan payant, mets `APISPORTS_REFRESH` = `60` pour une mise à jour par minute.
+Un sport sans source réelle garde ses données d'exemple.
 Les cotes réelles passent par l'endpoint « odds » de Sportmonks ou par The Odds API.
 
 ## 4. Activer les pubs (Google AdSense)
