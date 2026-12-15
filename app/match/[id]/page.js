@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getMatch } from "@/lib/data";
+import { Events, Lineups } from "@/components/MatchParts";
+import { TvLine, TvAll } from "@/components/Tv";
+import Odds from "@/components/Odds";
+import Prono from "@/components/Prono";
+import Ad from "@/components/Ad";
+
+export const revalidate = 30;
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const { match: m } = await getMatch(id);
+  return { title: m ? (m.race ? m.h : `${m.h} – ${m.a}`) : "Match" };
+}
+
+export default async function MatchPage({ params }) {
+  const { id } = await params;
+  const { match: m, sample } = await getMatch(id);
+  if (!m) notFound();
+  return (
+    <main className="band">
+      <div className="wrap grid">
+        <div className="page" style={{ margin: 0 }}>
+          <Link className="back" href="/#matchs">← Tous les matchs</Link>
+          <p className="note">{m.s} · {m.c}{sample ? " · données d'exemple" : ""}</p>
+          <h1>{m.race ? m.h : `${m.h} ${m.sh ?? ""} – ${m.sa ?? ""} ${m.a}`}</h1>
+          <p className={`when ${m.st === "live" ? "live" : ""}`} style={{ fontWeight: 700 }}>{m.st === "live" ? "En direct · " : ""}{m.t}{m.race ? ` · ${m.a}` : ""}</p>
+          <TvLine m={m} />
+          <Events m={m} />
+          <Lineups m={m} />
+          <Odds m={m} />
+          <Prono m={m} />
+          <h2 className="h4">Chaînes dans tous les pays</h2>
+          <TvAll m={m} />
+        </div>
+        <aside>
+          <Ad place="side" className="rect sticker" title="Votre pub ici" text="Encart 300 × 250" />
+          <Ad place="side2" className="rect" title="Publicité 300 × 600" text="Demi-page" />
+        </aside>
+      </div>
+    </main>
+  );
+}

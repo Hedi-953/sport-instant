@@ -1,0 +1,89 @@
+# Sport Instant
+
+Site de résultats sportifs : matchs du jour, chaînes TV par pays, temps forts, compositions,
+comparateur de cotes, pronos gratuits entre amis et emplacements publicitaires.
+
+Sans aucune configuration, le site tourne avec des **données d'exemple**. Chaque service
+(scores réels, comptes, pubs) s'active en ajoutant sa clé, sans toucher au code.
+
+## 1. Mettre le site en ligne (gratuit pour commencer)
+
+1. Crée un compte sur **github.com**, puis un dépôt privé nommé `sport-instant`.
+   Sur la page du dépôt : « uploading an existing file », puis glisse tout le contenu de ce dossier.
+2. Crée un compte sur **vercel.com** en te connectant avec GitHub.
+   « Add New » > « Project » > choisis `sport-instant` > « Deploy ».
+   Au bout de 2 minutes, le site est en ligne sur une adresse en `.vercel.app`.
+3. Achète ton nom de domaine (OVH, Gandi…), puis dans Vercel :
+   « Settings » > « Domains » > ajoute ton domaine et suis les instructions.
+
+Pour changer un réglage plus tard : Vercel > ton projet > « Settings » > « Environment Variables »,
+ajoute la variable (les noms sont dans `.env.example`), puis « Redeploy ».
+
+## 2. Activer les comptes et les pronos entre amis (Supabase, gratuit)
+
+1. Crée un projet sur **supabase.com**.
+2. « SQL Editor » > « New query » > colle tout le fichier `supabase/schema.sql` > « Run ».
+3. « Authentication » > « URL Configuration » : mets l'adresse de ton site dans « Site URL ».
+4. « Project Settings » > « API » : copie dans Vercel
+   - `NEXT_PUBLIC_SUPABASE_URL` (Project URL)
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (clé anon public)
+   - `SUPABASE_SERVICE_ROLE_KEY` (clé service_role, **secrète**)
+
+Pour distribuer les points d'un match terminé, dans « SQL Editor » :
+`select settle_match('1', 0);` (identifiant du match, puis 0 = victoire du 1er, 1 = nul, 2 = victoire du 2e).
+On pourra l'automatiser quand les vraies données seront branchées.
+
+## 3. Brancher les vrais résultats de football (Sportmonks)
+
+1. Crée un compte sur **sportmonks.com** (essai gratuit), récupère ta clé d'API.
+2. Ajoute `SPORTMONKS_TOKEN` dans Vercel.
+
+Le football passe alors en données réelles (scores, buteurs, compositions officielles, chaînes TV).
+Les autres sports restent en exemple : il faudra une API par sport (par ex. API-Sports couvre
+basket, rugby, handball, volley, MMA et F1), à brancher dans `lib/data.js`.
+Les cotes réelles passent par l'endpoint « odds » de Sportmonks ou par The Odds API.
+
+## 4. Activer les pubs (Google AdSense)
+
+1. Le site doit être en ligne sur ton domaine, avec des articles originaux et les pages légales.
+2. Demande ton compte sur **adsense.google.com**.
+3. Une fois accepté :
+   - `NEXT_PUBLIC_ADSENSE_CLIENT` = ton identifiant `ca-pub-…`
+   - crée 5 « blocs d'annonces » dans AdSense et mets leurs numéros dans
+     `NEXT_PUBLIC_AD_SLOT_TOP`, `_SIDE`, `_SIDE2`, `_FEED`, `_ANCHOR`
+   - remplace `pub-0000000000000000` dans `public/ads.txt` par ton identifiant.
+
+Les cadres gris deviennent alors de vraies pubs.
+
+## 5. Affiliation paris sportifs
+
+Dans Vercel :
+- `NEXT_PUBLIC_BOOKMAKERS` : les noms de tes opérateurs partenaires, séparés par des virgules
+- `NEXT_PUBLIC_BOOKMAKER_LINKS` : tes liens d'affiliation, dans le même ordre
+
+Uniquement des opérateurs agréés ANJ pour la France. Remplace aussi le message de prévention
+dans `lib/config.js` par la formule officielle exacte.
+
+## 6. Écrire un article
+
+Ajoute un fichier dans `content/articles/`, par exemple `mon-article.md` :
+
+```
+---
+title: "Mon titre"
+sport: Football
+date: 2026-12-16
+excerpt: "Une phrase de résumé."
+---
+Le texte de l'article. Une ligne qui commence par ## devient un intertitre.
+```
+
+## À faire avant l'ouverture au public
+
+- Mentions légales, politique de confidentialité, bannière cookies (obligatoire pour les pubs en Europe)
+- Remplacer les données et articles d'exemple
+- Formule officielle de prévention ANJ à côté des cotes
+
+## Pour un développeur
+
+Next.js 15 (App Router). `npm install`, puis `npm run dev` et ouvre http://localhost:3000.

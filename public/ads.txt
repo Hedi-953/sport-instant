@@ -1,0 +1,2 @@
+# Remplace pub-0000000000000000 par ton identifiant AdSense une fois validé
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
