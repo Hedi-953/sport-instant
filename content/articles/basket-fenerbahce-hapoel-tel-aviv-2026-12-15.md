@@ -23,7 +23,7 @@ historique:
   - quand: '2026-12-16T15:09+01:00'
     quoi: Publication du résumé
 ---
-Fenerbahce bat Hapoel Tel Aviv 75 à 65 lors de la 17e journée de Euroleague, mardi 15 décembre.
+Fenerbahce bat Hapoel Tel Aviv 75 à 65 lors de la 17e journée d'Euroleague, mardi 15 décembre.
 
 ## La fiche du match
 
