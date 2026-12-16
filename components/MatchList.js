@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { TvLine } from "./Tv";
 import Fav from "./Fav";
+import OddsLine from "./OddsLine";
 import { useApp } from "./Providers";
 import { useLive } from "./Live";
 import { slugify } from "@/lib/slug";
@@ -46,6 +47,7 @@ export default function MatchList() {
               <div className="comp">{m.s} · {TEAM[m.s] && !m.race ? <Link href={`/competition/${slugify(compName(m))}`}>{m.c}</Link> : m.c}</div>
             </div>
             <TvLine m={m} />
+            <OddsLine m={m} />
             <Link className="more" href={`/match/${m.id}`}>Temps forts, stats, compositions, cotes, pronos →</Link>
           </article>
         );

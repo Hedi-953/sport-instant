@@ -244,3 +244,17 @@ table.std a{color:inherit}
  .links{display:none}
  .consent{bottom:calc(68px + env(safe-area-inset-bottom))}
 }
+
+/* ---- cotes en direct ---- */
+.oline{margin:8px 0 0 86px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.oline .oc{display:inline-flex;gap:4px;align-items:baseline;border:1px solid var(--line);border-radius:8px;padding:4px 10px;text-decoration:none;color:var(--ink);background:var(--card);min-height:32px}
+.oline .oc small{color:var(--mute);font-weight:600}
+.oline .oc b{font-variant-numeric:tabular-nums}
+.oline .ogo{font-weight:700;color:var(--acc);text-decoration:none;padding:4px 6px}
+.oline .p18{font-size:12px}
+.up{color:#0a8f6a !important}.down{color:#d6334a !important}
+.oc.up{border-color:#0a8f6a}.oc.down{border-color:#d6334a}
+table.odds td.up,table.odds td.down{font-weight:800}
+@media(prefers-reduced-motion:no-preference){.up,.down{animation:fl 2s}}
+a.bet{display:inline-block;background:var(--acc);color:#0d1b3d;font-weight:700;border-radius:8px;padding:4px 12px;text-decoration:none;font-size:14px}
+@media(max-width:520px){.oline{margin-left:0}}

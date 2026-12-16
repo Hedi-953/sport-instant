@@ -14,15 +14,21 @@ export default function LiveProvider({ initial, children }) {
 
   useEffect(() => {
     let stop = false;
+    let n = 0;
     async function poll() {
-      if (document.hidden || !prev.current.some(m => m.st === "live")) return;
+      n++;
+      if (document.hidden) return;
+      const live = prev.current.some(m => m.st === "live");
+      const odds = prev.current.some(m => m.o && m.st === "next");
+      // En direct : toutes les 30 s. Sinon, s'il y a des cotes à suivre : toutes les 2 min.
+      if (!live && !(odds && n % 4 === 0)) return;
       try {
         const r = await fetch("/api/live", { cache: "no-store" });
         if (!r.ok || stop) return;
         const { matches: next } = await r.json();
         const old = Object.fromEntries(prev.current.map(m => [m.id, m]));
         const ch = {};
-        for (const m of next) { const o = old[m.id]; if (o && (o.sh !== m.sh || o.sa !== m.sa)) ch[m.id] = Date.now(); }
+        for (const m of next) { const o = old[m.id]; if (o && o.sh != null && (o.sh !== m.sh || o.sa !== m.sa)) ch[m.id] = Date.now(); }
         prev.current = next;
         setMatches(next); setAt(Date.now()); if (Object.keys(ch).length) setChanged(c => ({ ...c, ...ch }));
       } catch {}

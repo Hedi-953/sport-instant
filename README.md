@@ -106,3 +106,11 @@ Next.js 15 (App Router). `npm install`, puis `npm run dev` et ouvre http://local
 - **Fiche de match** : statistiques, forme récente, face-à-face.
 - **Appli installable** : barre d'onglets sur téléphone, bouton « Installer l'appli ».
 - **Ligues privées et badges** dans « Pronos entre amis ». **À faire une fois** : dans Supabase > SQL Editor, coller et lancer `supabase/ligues.sql` (après `schema.sql`).
+
+## Cotes en direct et redirection vers les opérateurs
+
+- Les cotes s'affichent sous chaque match (meilleure cote 1 / N / 2) et en détail sur la fiche du match, avec un bouton « Parier » par opérateur.
+- Elles se mettent à jour toutes seules : 30 s pendant un match, 2 min avant. Une flèche ↑ (verte) ou ↓ (rouge) montre ce qui vient de bouger.
+- **Vraies cotes** : crée un compte sur https://the-odds-api.com, puis ajoute dans Vercel `ODDS_API_KEY` (et éventuellement `ODDS_REFRESH`, `ODDS_SPORTS`). Région « fr » = opérateurs agréés par l'ANJ.
+  Le plan gratuit (500 crédits par mois) suffit pour tester avec une mise à jour toutes les 10 min ; pour du vrai direct (30 à 60 s), il faut un plan payant.
+- **Liens d'affiliation** : variable `BOOKMAKER_LINKS` dans Vercel, par ex. `winamax_fr=https://...,betclic_fr=https://...`. Tous les clics passent par `/go/...`, ce qui permet de changer un lien sans toucher au code. Sans lien d'affiliation, le bouton envoie sur le site officiel de l'opérateur (sans commission).

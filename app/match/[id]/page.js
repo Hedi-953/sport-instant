@@ -18,8 +18,9 @@ export async function generateMetadata({ params }) {
   return { title: m ? (m.race ? m.h : `${m.h} – ${m.a}`) : "Match" };
 }
 
-export default async function MatchPage({ params }) {
+export default async function MatchPage({ params, searchParams }) {
   const { id } = await params;
+  const { lien } = (await searchParams) || {};
   const { match: m, sample } = await getMatch(id);
   if (!m) notFound();
   const extra = await getMatchExtra(m, sample).catch(() => null);
@@ -36,6 +37,7 @@ export default async function MatchPage({ params }) {
           <Events m={m} />
           <MatchExtra m={m} x={extra} />
           <Lineups m={m} />
+          {lien === "bientot" && <p className="sample">Le lien vers cet opérateur n'est pas encore configuré.</p>}
           <Odds m={m} />
           <Prono m={m} />
           <h2 className="h4">Chaînes dans tous les pays</h2>
