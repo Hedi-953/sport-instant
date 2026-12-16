@@ -12,6 +12,6 @@ export default async function sitemap() {
     ...[...comps.keys()].map(s => ({ url: `${base}/competition/${s}`, changeFrequency: "daily", priority: 0.8 })),
     ...[...teams.keys()].map(s => ({ url: `${base}/equipe/${s}`, changeFrequency: "daily", priority: 0.6 })),
     ...matches.map(m => ({ url: `${base}/avant-match/${m.id}`, changeFrequency: "hourly", priority: 0.7 })),
-    ...getArticles().map(a => ({ url: `${base}/articles/${a.slug}`, changeFrequency: "weekly", priority: 0.6 })),
+    ...getArticles().map(a => ({ url: `${base}/articles/${a.slug}`, lastModified: a.updated || a.date || undefined, changeFrequency: a.auto ? "daily" : "weekly", priority: 0.6 })),
   ];
 }

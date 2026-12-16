@@ -1,0 +1,51 @@
+# Articles automatiques : toutes les 12 h (6 h et 18 h, heure de Paris en hiver),
+# le script lit les vrais résultats, crée ou met à jour un article par match quand il y a du nouveau,
+# puis publie sur la branche main. Vercel remet alors le site en ligne tout seul.
+#
+# Pour l'arrêter : onglet « Actions » du dépôt > « Articles automatiques » > « ... » > « Disable workflow ».
+# Pour le lancer tout de suite : même page > « Run workflow ».
+# Clés nécessaires (Settings > Secrets and variables > Actions) : SPORTMONKS_TOKEN, APISPORTS_KEY.
+name: Articles automatiques
+
+on:
+  schedule:
+    - cron: "0 5,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-articles
+  cancel-in-progress: false
+
+jobs:
+  articles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Rédiger les articles
+        env:
+          SPORTMONKS_TOKEN: ${{ secrets.SPORTMONKS_TOKEN }}
+          APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+        run: node scripts/auto-articles.mjs
+      - name: Publier s'il y a du nouveau
+        run: |
+          git add content/articles
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau : aucun article modifié."
+            exit 0
+          fi
+          git config user.name "Sport Instant (articles auto)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Articles automatiques du $(TZ=Europe/Paris date '+%d/%m à %Hh%M')"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -90,6 +90,29 @@ excerpt: "Une phrase de résumé."
 Le texte de l'article. Une ligne qui commence par ## devient un intertitre.
 ```
 
+## 7. Articles automatiques (un par match)
+
+Toutes les 12 h (vers 6 h et 18 h, heure de Paris), GitHub lance `scripts/auto-articles.mjs` :
+
+1. il lit les vrais matchs d'hier, d'aujourd'hui et des 2 prochains jours (Sportmonks pour le foot, API-Sports pour les autres sports) ;
+2. pour chaque match, il crée ou met à jour un article : avant-match (classement, face-à-face, chaînes TV),
+   compositions officielles, résultat avec buteurs, cartons et statistiques, report ou annulation ;
+3. si les données d'un match n'ont pas changé depuis le dernier passage, l'article ne bouge pas ;
+4. s'il y a eu des changements, il les publie sur `main` et Vercel remet le site en ligne tout seul.
+
+Règles : uniquement des faits venant des données, rien de copié ; un match sans assez de données n'a pas d'article
+(pas d'avant-match pour les sports autres que le foot, par exemple). Chaque article affiche sa date de publication,
+sa date de mise à jour et l'historique de ses mises à jour.
+
+**Mise en route** : dans GitHub, « Settings » > « Secrets and variables » > « Actions » > « New repository secret »,
+ajoute `SPORTMONKS_TOKEN` et `APISPORTS_KEY` (les mêmes valeurs que dans Vercel).
+
+**Réglages** : `content/auto-articles.json` (sports et compétitions couverts, nombre maximum d'articles par passage,
+`"actif": false` pour tout couper).
+
+**Arrêter** : onglet « Actions » du dépôt > « Articles automatiques » > bouton « ... » > « Disable workflow ».
+« Enable workflow » pour reprendre. « Run workflow » lance un passage tout de suite.
+
 ## À faire avant l'ouverture au public
 
 - Mentions légales, politique de confidentialité, bannière cookies (obligatoire pour les pubs en Europe)

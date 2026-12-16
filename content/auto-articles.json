@@ -1,0 +1,15 @@
+{
+  "_mode_d_emploi": "Réglages des articles automatiques (scripts/auto-articles.mjs, lancé toutes les 12 h par GitHub). 'actif' : false pour tout arrêter sans toucher à GitHub. 'max_par_passage' : nombre maximum d'articles créés ou modifiés à chaque passage. 'competitions' : par sport, les compétitions couvertes (morceau du nom tel que l'API le donne, sans tenir compte des accents ni des majuscules). '*' = toutes les compétitions de l'abonnement. Un sport absent de la liste n'a pas d'articles.",
+  "actif": true,
+  "max_par_passage": 40,
+  "avant_match_heures": 48,
+  "competitions": {
+    "Football": ["*"],
+    "Basket": ["NBA", "Euroleague", "Eurocup", "LNB", "Betclic Elite"],
+    "Rugby": ["Top 14", "Pro D2", "Champions Cup", "Six Nations", "Premiership"],
+    "Handball": ["Starligue", "EHF Champions League", "EHF European League"],
+    "Volley": ["Ligue A", "CEV Champions League"],
+    "MMA": ["UFC", "PFL"],
+    "Sport auto": ["*"]
+  }
+}
