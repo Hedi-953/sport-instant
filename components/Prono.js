@@ -8,13 +8,14 @@ import Share from "./Share";
 
 // Prono gratuit avec des points fictifs. La cote est relue côté serveur (route /api/bet).
 export default function Prono({ m }) {
-  const { session, profile, refresh, enabled } = useApp();
+  const { session, profile, refresh, enabled, canPronos } = useApp();
   const [pick, setPick] = useState(null);
   const [stake, setStake] = useState(100);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
   if (!canBet(m)) return null;
+  if (profile && !canPronos) return <div className="pr"><h2 className="h4">Prono gratuit, sans argent</h2><p className="note">Les pronos sont réservés aux membres de 15 ans et plus.</p></div>;
   const { c, lab, best } = oddsCols(m);
 
   async function submit() {

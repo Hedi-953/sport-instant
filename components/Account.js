@@ -3,6 +3,8 @@ import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { BK, PAYS } from "@/lib/config";
 import { useApp } from "./Providers";
+import PseudoField, { pseudoTaken } from "./PseudoField";
+import { ageOf, MIN_PRONOS, MIN_ODDS, PSEUDO_RE } from "@/lib/age";
 
 export function OperatorFields({ op, setOp }) {
   return (
@@ -22,7 +24,7 @@ export function OperatorFields({ op, setOp }) {
 const strong = p => p.length >= 8 && /[a-zA-Z]/.test(p) && /\d/.test(p);
 export function Login({ title, intro }) {
   const [mode, setMode] = useState("signup"); // signup | login | magic | forgot
-  const [f, setF] = useState({ first: "", last: "", email: "", email2: "", pass: "", pass2: "" });
+  const [f, setF] = useState({ first: "", last: "", birth: "", pseudo: "", email: "", email2: "", pass: "", pass2: "" });
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,13 +38,17 @@ export function Login({ title, intro }) {
     const email = f.email.trim().toLowerCase();
     if (mode === "signup") {
       if (!f.first.trim() || !f.last.trim()) return setMsg("Indique ton prénom et ton nom.");
+      const age = ageOf(f.birth);
+      if (age == null || age < 0 || age > 120) return setMsg("Indique ta date de naissance.");
+      if (!PSEUDO_RE.test(f.pseudo)) return setMsg("Pseudo : 3 à 20 caractères, lettres, chiffres et # - _ seulement.");
+      if (await pseudoTaken(f.pseudo)) return setMsg("Ce pseudo est déjà pris, choisis-en un autre.");
       if (email !== f.email2.trim().toLowerCase()) return setMsg("Les deux adresses e-mail ne sont pas identiques.");
       if (!strong(f.pass)) return setMsg("Mot de passe trop faible : au moins 8 caractères, avec des lettres et des chiffres.");
       if (f.pass !== f.pass2) return setMsg("Les deux mots de passe ne sont pas identiques.");
     }
     setBusy(true);
     let error, data;
-    if (mode === "signup") ({ data, error } = await supabase.auth.signUp({ email, password: f.pass, options: { emailRedirectTo: back(), data: { first_name: f.first.trim(), last_name: f.last.trim() } } }));
+    if (mode === "signup") ({ data, error } = await supabase.auth.signUp({ email, password: f.pass, options: { emailRedirectTo: back(), data: { first_name: f.first.trim(), last_name: f.last.trim(), birthdate: f.birth, pseudo: f.pseudo } } }));
     if (mode === "login") ({ error } = await supabase.auth.signInWithPassword({ email, password: f.pass }));
     if (mode === "magic") ({ error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: back() } }));
     if (mode === "forgot") ({ error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/compte` }));
@@ -80,6 +86,12 @@ export function Login({ title, intro }) {
           <div><label htmlFor="first" className="note lab">Prénom</label><input id="first" required maxLength={40} autoComplete="given-name" value={f.first} onChange={set("first")} /></div>
           <div><label htmlFor="last" className="note lab">Nom</label><input id="last" required maxLength={40} autoComplete="family-name" value={f.last} onChange={set("last")} /></div>
         </div>}
+        {mode === "signup" && <>
+          <label htmlFor="birth" className="note lab">Date de naissance</label>
+          <input id="birth" type="date" required max={new Date().toISOString().slice(0, 10)} min="1900-01-01" autoComplete="bday" value={f.birth} onChange={set("birth")} />
+          {f.birth && ageOf(f.birth) < MIN_ODDS && <p className="agebox">{ageOf(f.birth) < MIN_PRONOS ? `Moins de ${MIN_PRONOS} ans : tu pourras suivre les matchs et tes favoris, mais pas faire de pronos ni rejoindre de ligue.` : `Moins de ${MIN_ODDS} ans : les cotes des opérateurs de paris ne te seront pas montrées.`}</p>}
+          <PseudoField value={f.pseudo} onChange={v => setF(x => ({ ...x, pseudo: v }))} first={f.first} birth={f.birth} id="spseudo" />
+        </>}
         <label htmlFor="email" className="note lab">E-mail</label>
         <input id="email" type="email" required autoComplete="email" value={f.email} onChange={set("email")} />
         {mode === "signup" && <><label htmlFor="email2" className="note lab">Confirme ton e-mail</label>
@@ -125,34 +137,61 @@ export function NewPassword({ onDone }) {
   );
 }
 
-// Dernière étape de l'inscription : pseudo, pays, 18+, opérateur
+// Dernière étape de l'inscription (si elle n'a pas pu se faire automatiquement) : pseudo, date de naissance, pays, opérateur
 export function CreateProfile() {
   const { session, refresh, pays, fav } = useApp();
-  const [pseudo, setPseudo] = useState("");
+  const meta = session.user.user_metadata || {};
+  const [pseudo, setPseudo] = useState(meta.pseudo || "");
+  const [birth, setBirth] = useState(meta.birthdate || "");
   const [country, setCountry] = useState(pays);
-  const [adult, setAdult] = useState(false);
   const [op, setOp] = useState(-1);
   const [msg, setMsg] = useState("");
+  const age = ageOf(birth);
   async function create(e) {
     e.preventDefault();
-    if (op >= 0 && !adult) return setMsg("Coche « J'ai 18 ans ou plus » pour associer un compte de paris.");
-    const { error } = await supabase.from("profiles").insert({ id: session.user.id, pseudo: pseudo.trim(), country, adult, operator: adult ? op : -1, favs: fav });
-    if (error) return setMsg(error.code === "23505" ? "Ce pseudo est déjà pris." : "Ce pseudo ne convient pas (2 à 20 caractères).");
+    if (age == null || age < 0 || age > 120) return setMsg("Indique ta date de naissance.");
+    if (!PSEUDO_RE.test(pseudo)) return setMsg("Pseudo : 3 à 20 caractères, lettres, chiffres et # - _ seulement.");
+    const { error } = await supabase.from("profiles").insert({ id: session.user.id, pseudo, country, birthdate: birth, operator: age >= MIN_ODDS ? op : -1, favs: fav });
+    if (error) return setMsg(error.code === "23505" ? "Ce pseudo est déjà pris, choisis-en un autre." : "Ce pseudo ne convient pas.");
     refresh();
   }
   return (
     <div className="acc">
       <h3>Dernière étape</h3>
-      <form onSubmit={create}>
-        <label htmlFor="pseudo" className="note" style={{ width: "100%" }}>Ton pseudo (visible par tes amis)</label>
-        <input id="pseudo" required minLength={2} maxLength={20} value={pseudo} onChange={e => setPseudo(e.target.value)} autoComplete="nickname" />
-        <label htmlFor="country" className="note" style={{ width: "100%" }}>Ton pays (pour les chaînes TV et les cotes)</label>
+      <form onSubmit={create} className="lform">
+        <label htmlFor="birth" className="note lab">Date de naissance</label>
+        <input id="birth" type="date" required max={new Date().toISOString().slice(0, 10)} min="1900-01-01" autoComplete="bday" value={birth} onChange={e => setBirth(e.target.value)} />
+        <PseudoField value={pseudo} onChange={setPseudo} first={meta.first_name || meta.full_name || meta.name || ""} birth={birth} />
+        <label htmlFor="country" className="note lab">Ton pays (pour les chaînes TV et les cotes)</label>
         <select id="country" value={country} onChange={e => setCountry(e.target.value)}>{Object.entries(PAYS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <label className="chk"><input type="checkbox" checked={adult} onChange={e => setAdult(e.target.checked)} /> J'ai 18 ans ou plus (obligatoire pour voir les cotes des opérateurs)</label>
-        {adult && <OperatorFields op={op} setOp={setOp} />}
+        {age >= MIN_ODDS && <OperatorFields op={op} setOp={setOp} />}
         <button className="btn">Créer mon compte</button>
       </form>
       <p className="note" role="status">{msg}</p>
     </div>
+  );
+}
+
+// Compte créé avant qu'on demande la date de naissance
+export function BirthdateForm() {
+  const { refresh } = useApp();
+  const [birth, setBirth] = useState("");
+  const [msg, setMsg] = useState("");
+  async function save(e) {
+    e.preventDefault();
+    const a = ageOf(birth);
+    if (a == null || a < 0 || a > 120) return setMsg("Date invalide.");
+    const { error } = await supabase.rpc("set_birthdate", { p_date: birth });
+    if (error) return setMsg("Ça n'a pas marché, réessaie.");
+    refresh();
+  }
+  return (
+    <form onSubmit={save} className="lform agebox">
+      <b>Indique ta date de naissance</b>
+      <span className="note">Elle est demandée à tous les membres : pronos dès 15 ans, cotes dès 18 ans. Elle ne pourra plus être modifiée.</span>
+      <input type="date" required aria-label="Date de naissance" max={new Date().toISOString().slice(0, 10)} min="1900-01-01" value={birth} onChange={e => setBirth(e.target.value)} />
+      <button className="btn">Enregistrer</button>
+      <p className="note" role="status">{msg}</p>
+    </form>
   );
 }

@@ -1,9 +1,11 @@
 "use client";
 import { useApp } from "./Providers";
 
-// Les cotes ne s'affichent qu'après confirmation de l'âge (18+)
+// Les cotes ne s'affichent qu'aux personnes majeures (date de naissance du compte, ou confirmation sur l'appareil)
 export default function AgeGate({ small }) {
-  const { confirmAdult } = useApp();
+  const { confirmAdult, profile } = useApp();
+  const minor = !!profile?.birthdate; // compte avec date de naissance : moins de 18 ans, pas de bouton
+  if (minor) return small ? null : <div className="gate"><p>Les cotes des opérateurs de paris ne sont pas affichées aux moins de 18 ans.</p></div>;
   if (small) return <div className="gate-s"><button type="button" className="age small" onClick={confirmAdult}>Voir les cotes · j'ai 18 ans ou plus</button></div>;
   return (
     <div className="gate">

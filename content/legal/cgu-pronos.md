@@ -12,7 +12,8 @@ Les points n'ont **aucune valeur monétaire**. Ils ne peuvent être ni achetés,
 
 ## Ton compte
 
-- Un seul compte par personne, à partir de 15 ans.
+- Un seul compte par personne. La date de naissance est demandée à l'inscription : les pronos et les ligues sont ouverts à partir de 15 ans ; les cotes des opérateurs de paris ne sont affichées qu'aux personnes de 18 ans et plus.
+- Pseudo unique, de 3 à 20 caractères (lettres, chiffres et # - _), sans propos injurieux ni usurpation d'identité.
 - 1 000 points sont offerts à la création du compte.
 - Ton pseudo ne doit pas être injurieux, discriminatoire ou usurper l'identité de quelqu'un. Nous pouvons le modifier ou suspendre le compte en cas d'abus.
 - Tu peux supprimer ton compte à tout moment en écrivant à {{email}}.

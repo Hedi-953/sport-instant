@@ -34,12 +34,12 @@ export async function POST(req) {
     const n = String(name || "").trim();
     if (n.length < 2 || n.length > 30) return Response.json({ error: "Le nom doit faire entre 2 et 30 caractères." }, { status: 400 });
     const { data, error } = await db.rpc("create_league", { p_user: user.id, p_name: n });
-    if (error) return Response.json({ error: error.message.includes("Trop") ? "Tu as déjà créé 10 ligues." : "Création impossible." }, { status: 400 });
+    if (error) return Response.json({ error: error.message.includes("15 ans") ? "Les ligues sont réservées aux 15 ans et plus." : error.message.includes("Trop") ? "Tu as déjà créé 10 ligues." : "Création impossible." }, { status: 400 });
     return Response.json({ ok: true, code: data });
   }
   if (action === "join") {
     const { data, error } = await db.rpc("join_league", { p_user: user.id, p_code: String(code || "") });
-    if (error) return Response.json({ error: error.message.includes("complète") ? "Cette ligue est complète (50 membres)." : "Code inconnu." }, { status: 400 });
+    if (error) return Response.json({ error: error.message.includes("15 ans") ? "Les ligues sont réservées aux 15 ans et plus." : error.message.includes("complète") ? "Cette ligue est complète (50 membres)." : "Code inconnu." }, { status: 400 });
     return Response.json({ ok: true, name: data });
   }
   if (action === "leave") {

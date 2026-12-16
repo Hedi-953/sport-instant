@@ -13,7 +13,7 @@ Cette page explique quelles données personnelles {{site}} collecte, pourquoi, c
 | Données | Quand | Pourquoi | Base légale |
 |---|---|---|---|
 | Prénom, nom, adresse e-mail, mot de passe (stocké chiffré, jamais lisible par nous) | Création du compte | Identifier ton compte et te connecter | Exécution du service (contrat) |
-| Pays, équipes et sports favoris, confirmation d'âge (18 ans ou plus) | Utilisation du compte | Personnaliser le site ; n'afficher les cotes qu'aux personnes majeures | Exécution du service (contrat) et obligation légale |
+| Date de naissance, pays, équipes et sports favoris | Utilisation du compte | Personnaliser le site ; pronos à partir de 15 ans et cotes seulement aux personnes majeures | Exécution du service (contrat) et obligation légale |
 | Adresse e-mail (newsletter) | Inscription à la newsletter | T'envoyer le programme du week-end | Consentement |
 | Pseudo, points, pronos, amis | Utilisation des pronos | Faire fonctionner le jeu et les classements | Exécution du service (contrat) |
 | Opérateur de paris associé, déclaration « 18 ans ou plus » | Si tu choisis d'associer un compte | T'envoyer directement chez ton opérateur | Consentement |

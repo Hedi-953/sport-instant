@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/lib/supabase";
+import { ageOf, MIN_PRONOS, MIN_ODDS } from "@/lib/age";
 
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
@@ -46,13 +47,23 @@ export default function Providers({ children }) {
   const isFav = m => fav.s.includes(m.s) || (!m.race && (fav.t.includes(m.h) || fav.t.includes(m.a)));
 
   // Âge : un compte majeur, ou une confirmation sur l'appareil
-  const isAdult = !!profile?.adult || adult18;
+  // Avec une date de naissance, c'est elle qui décide ; sinon, confirmation sur l'appareil
+  const age = ageOf(profile?.birthdate);
+  const isAdult = age != null ? age >= MIN_ODDS : !!profile?.adult || adult18;
+  const canPronos = age == null || age >= MIN_PRONOS;
   const isPremium = !!profile?.premium_until && new Date(profile.premium_until) > new Date();
-  const confirmAdult = () => { setAdult18(true); write("si-18", true); if (prof.current && !prof.current.adult) saveProfile({ adult: true }); };
+  const confirmAdult = () => { if (prof.current?.birthdate) return; setAdult18(true); write("si-18", true); };
 
   const loadProfile = useCallback(async s => {
     if (!supabase || !s) return setProfile(null);
-    const { data } = await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle();
+    let { data } = await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle();
+    // Première connexion après l'inscription : on crée le profil avec le pseudo et la date de naissance donnés
+    const meta = s.user.user_metadata || {};
+    if (!data && meta.pseudo && meta.birthdate) {
+      const country = (() => { try { return localStorage.getItem("si-pays") || "FR"; } catch { return "FR"; } })();
+      const { data: made } = await supabase.from("profiles").insert({ id: s.user.id, pseudo: meta.pseudo, birthdate: meta.birthdate, country, favs: read("si-fav", { t: [], s: [] }) }).select().maybeSingle();
+      data = made || null; // pseudo pris entre-temps : l'écran « Dernière étape » le fera changer
+    }
     setProfile(data);
     if (!data) return;
     if (data.country) { setPaysState(data.country); try { localStorage.setItem("si-pays", data.country); } catch {} }
@@ -74,7 +85,7 @@ export default function Providers({ children }) {
   const refresh = () => loadProfile(session);
 
   return (
-    <Ctx.Provider value={{ pays, setPays, session, profile, refresh, saveProfile, enabled: !!supabase, fav, toggleFav, isFav, isAdult, confirmAdult, isPremium, recovery, setRecovery }}>
+    <Ctx.Provider value={{ pays, setPays, session, profile, refresh, saveProfile, enabled: !!supabase, fav, toggleFav, isFav, isAdult, canPronos, age, confirmAdult, isPremium, recovery, setRecovery }}>
       {children}
     </Ctx.Provider>
   );

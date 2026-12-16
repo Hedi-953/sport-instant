@@ -327,3 +327,9 @@ form.two{grid-template-columns:1fr 1fr auto;max-width:560px;align-items:end}
 .login .tabs2{max-width:440px}
 .login .tabs2 button{color:inherit;border-color:#ffffff55}
 .login .tabs2 button[aria-pressed=true]{background:var(--turq);color:#0d1b3d;border-color:var(--turq)}
+/* ---- pseudo ---- */
+.pst{margin:2px 0 0}.pst.ok{color:#0a8f6a !important;font-weight:600}.pst.taken,.pst.bad{color:#ff8a7d !important;font-weight:600}
+.acc .pst.ok{color:#5ce0a8 !important}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.sugg button:not(.linkb){min-height:34px;border-radius:8px;border:1px solid var(--turq);background:none;color:inherit;padding:0 10px;font-size:14px}
+.agebox{background:#ffffff14;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:6px}

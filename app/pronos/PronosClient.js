@@ -4,14 +4,13 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { BK } from "@/lib/config";
 import { useApp } from "@/components/Providers";
-import { Login, CreateProfile, OperatorFields } from "@/components/Account";
+import { Login, CreateProfile, OperatorFields, BirthdateForm } from "@/components/Account";
 import Leagues from "./Leagues";
 import Badges, { computeBadges } from "./Badges";
 
 export default function PronosClient() {
-  const { session, profile, refresh, enabled } = useApp();
+  const { session, profile, refresh, enabled, canPronos, isAdult } = useApp();
     const [op, setOp] = useState(-1);
-  const [adult, setAdult] = useState(false);
   const [msg, setMsg] = useState("");
   const [bets, setBets] = useState([]);
   const [board, setBoard] = useState([]);
@@ -36,13 +35,15 @@ export default function PronosClient() {
 
   if (!session) return <Login />;
   if (!profile) return <CreateProfile />;
+  if (!profile.birthdate) return <div className="acc"><h3>Salut {profile.pseudo}</h3><BirthdateForm /></div>;
+  if (!canPronos) return <div className="acc"><h3>Salut {profile.pseudo}</h3><p>Les pronos entre amis et les ligues sont réservés aux membres de 15 ans et plus. En attendant, tu peux suivre tes équipes favorites, les scores en direct et les classements.</p><p><Link href="/#favoris">Mes favoris →</Link></p></div>;
 
-  const checkOp = () => (op >= 0 && !adult && !profile.adult ? (setMsg("Coche « J'ai 18 ans ou plus » pour associer un compte de paris."), false) : true);
+  const checkOp = () => (op >= 0 && !isAdult ? (setMsg("Il faut avoir 18 ans ou plus pour associer un compte de paris."), false) : true);
 
   async function link(e) {
     e.preventDefault();
     if (!checkOp()) return;
-    await supabase.from("profiles").update({ operator: op, adult: adult || profile.adult }).eq("id", profile.id);
+    await supabase.from("profiles").update({ operator: op }).eq("id", profile.id);
     setMsg(""); refresh();
   }
   async function addFriend(e) {
@@ -75,7 +76,7 @@ export default function PronosClient() {
         ) : <p>Ouvre un match à venir ou en direct pour faire ton premier prono. <Link href="/#matchs">Voir les matchs</Link></p>}
         {profile.operator >= 0
           ? <p>Compte joueur associé : <b>{BK[profile.operator]}</b> <button type="button" className="ghost" onClick={async () => { await supabase.from("profiles").update({ operator: -1 }).eq("id", profile.id); refresh(); }}>Dissocier</button></p>
-          : <form onSubmit={link}><label className="chk"><input type="checkbox" checked={adult || profile.adult} disabled={profile.adult} onChange={e => setAdult(e.target.checked)} /> J'ai 18 ans ou plus</label><OperatorFields op={op} setOp={setOp} /><button className="btn">Associer</button></form>}
+          : !isAdult ? null : <form onSubmit={link}><OperatorFields op={op} setOp={setOp} /><button className="btn">Associer</button></form>}
         <p className="note">{msg}</p>
         <p><Link href="/compte">Mon compte et réglages →</Link></p>
       </div>

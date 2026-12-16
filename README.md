@@ -127,3 +127,4 @@ Next.js 15 (App Router). `npm install`, puis `npm run dev` et ouvre http://local
 - **Avant-match** : `/avant-match/<id>`, page à partager avec une image générée automatiquement (`/api/og/<id>`).
 - **Pronos de la communauté** : pourcentage par issue, calculé sur les pronos gratuits.
 - **Premium** : `/premium`. En mode privé, l'activation est gratuite (paiement fictif) pour tester ; une fois le site public, la route refuse tant qu'un vrai paiement (Stripe) n'est pas branché. Premium masque toutes les publicités.
+- **Âge et pseudos** (`supabase/v3.sql`, à lancer après `v2.sql`) : date de naissance demandée à l'inscription ; pronos et ligues à partir de 15 ans, cotes à partir de 18 ans (vérifié aussi par la base) ; pseudos uniques (Hedi = HEDI), 3 à 20 caractères parmi lettres, chiffres et # - _, avec des propositions à partir du prénom.

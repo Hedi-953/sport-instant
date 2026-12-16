@@ -4,10 +4,12 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { PAYS } from "@/lib/config";
 import { useApp } from "@/components/Providers";
-import { Login, CreateProfile, NewPassword } from "@/components/Account";
+import { Login, CreateProfile, NewPassword, BirthdateForm } from "@/components/Account";
+import PseudoField from "@/components/PseudoField";
+import { PSEUDO_RE, MIN_PRONOS } from "@/lib/age";
 
 export default function AccountClient() {
-  const { session, profile, enabled, pays, setPays, saveProfile, fav, toggleFav, confirmAdult, isPremium, recovery, setRecovery } = useApp();
+  const { session, profile, enabled, pays, setPays, saveProfile, fav, toggleFav, confirmAdult, isPremium, recovery, setRecovery, isAdult, age } = useApp();
   const [pseudo, setPseudo] = useState("");
   const [msg, setMsg] = useState("");
   const [sure, setSure] = useState("");
@@ -24,6 +26,7 @@ export default function AccountClient() {
 
   async function rename(e) {
     e.preventDefault();
+    if (!PSEUDO_RE.test(pseudo)) return setMsg("Pseudo : 3 à 20 caractères, lettres, chiffres et # - _ seulement.");
     const { error } = await supabase.from("profiles").update({ pseudo: pseudo.trim() }).eq("id", profile.id);
     setMsg(error ? (error.code === "23505" ? "Ce pseudo est déjà pris." : "Ce pseudo ne convient pas (2 à 20 caractères).") : "Pseudo enregistré.");
     if (!error) { saveProfile({ pseudo: pseudo.trim() }); setPseudo(""); }
@@ -54,13 +57,14 @@ export default function AccountClient() {
         </form>
         <p>{pw ? <NewPassword onDone={() => setPw(false)} /> : <button type="button" className="ghost" onClick={() => setPw(true)}>Changer mon mot de passe</button>}</p>
         <form onSubmit={rename}>
-          <label htmlFor="np" className="note" style={{ width: "100%" }}>Changer de pseudo</label>
-          <input id="np" minLength={2} maxLength={20} required value={pseudo} onChange={e => setPseudo(e.target.value)} placeholder={profile.pseudo} />
-          <button className="btn">Enregistrer</button>
+          <PseudoField id="np" value={pseudo} onChange={setPseudo} first={meta.first_name || profile.pseudo} birth={profile.birthdate} current={profile.pseudo} />
+          <button className="btn">Changer de pseudo</button>
         </form>
         <label htmlFor="cp" className="note" style={{ width: "100%", marginTop: 14, display: "block" }}>Mon pays</label>
         <select id="cp" value={pays} onChange={e => setPays(e.target.value)}>{Object.entries(PAYS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <p>{profile.adult ? "✓ Majeur (18 ans ou plus) : les cotes sont affichées." : <>Cotes masquées. <button type="button" className="ghost" onClick={confirmAdult}>J'ai 18 ans ou plus</button></>}</p>
+        {profile.birthdate
+          ? <p className="note">Né(e) le {new Date(profile.birthdate + "T12:00:00").toLocaleDateString("fr-FR")} · {isAdult ? "cotes affichées" : age >= MIN_PRONOS ? "cotes masquées (moins de 18 ans)" : "pronos et cotes indisponibles (moins de 15 ans)"}</p>
+          : <BirthdateForm />}
         <p>{isPremium ? <>⭐ <b>Premium</b> jusqu'au {new Date(profile.premium_until).toLocaleDateString("fr-FR")}. <Link href="/premium">Gérer</Link></> : <Link href="/premium">Passer Premium, sans pub →</Link>}</p>
         <p><Link href="/newsletter">Newsletter du week-end →</Link></p>
         <p className="note" role="status">{msg}</p>
