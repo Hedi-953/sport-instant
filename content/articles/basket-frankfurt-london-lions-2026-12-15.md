@@ -23,7 +23,7 @@ historique:
   - quand: '2026-12-16T15:09+01:00'
     quoi: Publication du résumé
 ---
-London Lions bat Frankfurt 89 à 88 lors de la 10e journée de Eurocup, mardi 15 décembre.
+London Lions bat Frankfurt 89 à 88 lors de la 10e journée d'Eurocup, mardi 15 décembre.
 
 ## La fiche du match
 

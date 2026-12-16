@@ -43,7 +43,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 export function covered(sport, comp) {
   const list = CONF.competitions?.[sport];
   if (!list) return false;
-  return list.some(x => x === "*" || norm(comp).includes(norm(x)));
+  // « -G League » exclut une compétition, même si un autre mot de la liste la couvre
+  if (list.some(x => x.startsWith("-") && norm(comp).includes(norm(x.slice(1))))) return false;
+  return list.some(x => x === "*" || (!x.startsWith("-") && norm(comp).includes(norm(x))));
 }
 
 function tvFrance(comp) {
@@ -122,6 +124,7 @@ async function footballFacts(from, to) {
   let list;
   try { list = await sm(`fixtures/between/${from}/${to}`, SM_FULL); }
   catch (e) { console.warn(`${e.message} : nouvel essai avec moins de détails`); list = await sm(`fixtures/between/${from}/${to}`, SM_BASE); }
+  console.log(`Sportmonks : ${list.length} matchs du ${from} au ${to}`);
   return list.map(smFacts).filter(m => m.h && m.a && covered("Football", m.comp));
 }
 
@@ -226,6 +229,7 @@ async function otherFacts(days) {
     try {
       for (const d of days) {
         const list = await asCall(host, `${p}?date=${d}&timezone=${TZ}`);
+        console.log(`API-Sports ${s} ${d} : ${list.length} matchs (toutes compétitions)`);
         if (s === "MMA") out.push(...list.map(asFightFacts).filter(m => covered(s, m.comp)));
         else if (s === "Sport auto") {
           for (const r of list) {
@@ -245,6 +249,7 @@ async function otherFacts(days) {
 // ---------- Rédaction (uniquement à partir des faits) ----------
 const COLORS = { Football: ["#0d1b3d", "#00d6b9"], Basket: ["#13234a", "#ff6b5b"], Rugby: ["#0d1b3d", "#ff6b5b"], Handball: ["#13234a", "#00d6b9"], Volley: ["#0d1b3d", "#ffc94d"], MMA: ["#13234a", "#ff6b5b"], "Sport auto": ["#0d1b3d", "#ff6b5b"] };
 const ord = n => (n === 1 ? "1er" : `${n}e`);
+const de = s => (/^[aeiouyhéèêàâîôûAEIOUYHÉÈÊÀÂÎÔÛ]/.test(s) ? `d'${s}` : `de ${s}`);
 const bullets = a => a.map(x => `- ${x}`).join("\n");
 const vs = m => `${m.h} – ${m.a}`;
 const scoreLine = m => `${m.h} ${m.score[0]}-${m.score[1]} ${m.a}`;
@@ -297,8 +302,8 @@ export function excerpt(m) {
   switch (phase(m)) {
     case "off": return `Match ${m.etatTxt} : ${vs(m)} (${m.comp}) était prévu ${when}.`;
     case "resultat": return `${winnerSentence(m)} en ${m.comp}.`;
-    case "direct": return `Le match de ${m.comp} est en cours${m.score ? ` : ${m.score[0]}-${m.score[1]}` : ""}.`;
-    case "compos": return `Les onze de départ sont connus pour ce match de ${m.comp}, ${when}.`;
+    case "direct": return `Le match ${de(m.comp)} est en cours${m.score ? ` : ${m.score[0]}-${m.score[1]}` : ""}.`;
+    case "compos": return `Les onze de départ sont connus pour ce match ${de(m.comp)}, ${when}.`;
     default: {
       const inside = [m.x?.rank?.h && m.x?.rank?.a && "le classement", m.x?.h2h?.length && "les derniers face-à-face", m.tv?.length && "les chaînes TV"].filter(Boolean);
       const list = inside.length > 1 ? `${inside.slice(0, -1).join(", ")} et ${inside.at(-1)}` : inside[0];
@@ -321,7 +326,7 @@ export function body(m, historique) {
   } else {
     // Introduction selon l'avancement du match
     const p = phase(m);
-    if (p === "resultat") out.push(`${winnerSentence(m)}${/^\d+$/.test(m.journee) ? ` lors de la ${ord(+m.journee)} journée de ${m.comp}` : ` en ${m.comp}`}, ${longDate(m.kickoff)}.${m.mt ? ` À la pause, le score était de ${m.mt[0]}-${m.mt[1]}.` : ""}`);
+    if (p === "resultat") out.push(`${winnerSentence(m)}${/^\d+$/.test(m.journee) ? ` lors de la ${ord(+m.journee)} journée ${de(m.comp)}` : ` en ${m.comp}`}, ${longDate(m.kickoff)}.${m.mt ? ` À la pause, le score était de ${m.mt[0]}-${m.mt[1]}.` : ""}`);
     else if (p === "direct") out.push(`Le match ${vs(m)} est en cours${m.score ? `, avec un score de ${m.score[0]}-${m.score[1]} au moment de cette mise à jour` : ""}. Cet article est complété à chaque nouveauté.`);
     else if (p === "off") out.push(`Le match ${vs(m)}, prévu ${when} en ${m.comp}, est ${m.etatTxt}.`);
     else out.push(`${m.h} reçoit ${m.a} ${when}, en ${m.comp}${m.journee && /^\d+$/.test(m.journee) ? ` (${ord(+m.journee)} journée)` : ""}.${m.compos ? " Les compositions officielles sont tombées." : ""}`);
@@ -400,6 +405,11 @@ export async function run() {
     otherFacts([addDays(today, -1), today]),
   ]);
   const all = [...foot, ...others];
+  const count = {};
+  for (const m of all) count[m.sport] = (count[m.sport] || 0) + 1;
+  console.log(`Matchs trouvés : ${Object.entries(count).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun"}`);
+  if (!process.env.SPORTMONKS_TOKEN) console.log("Pas de clé SPORTMONKS_TOKEN : football ignoré.");
+  if (!process.env.APISPORTS_KEY) console.log("Pas de clé APISPORTS_KEY : autres sports ignorés.");
   const known = existing();
   const now = stamp();
   let written = 0, same = 0, skipped = 0;
@@ -412,7 +422,7 @@ export async function run() {
     if (old && old.data.empreinte === empreinte) { same++; continue; }       // rien de nouveau : on ne touche à rien
 
     if (m.sport === "Football" && m.etat !== "done") m.x = await footballExtras(m).catch(() => null);
-    if (!worth(m, !!old)) { skipped++; continue; }
+    if (!worth(m, !!old)) { skipped++; console.log(`Pas assez de données : ${m.sport}, ${m.h} – ${m.a} (${m.etat})`); continue; }
 
     const cur = track(m);
     const historique = [...(old?.data.historique || []), { quand: now, quoi: whatsNew(old?.data.suivi, cur, m) }];

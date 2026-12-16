@@ -23,7 +23,7 @@ historique:
   - quand: '2026-12-16T15:09+01:00'
     quoi: Publication du résumé
 ---
-BC Roma bat Balkan 79 à 57 lors de la 10e journée de Eurocup, mardi 15 décembre.
+BC Roma bat Balkan 79 à 57 lors de la 10e journée d'Eurocup, mardi 15 décembre.
 
 ## La fiche du match
 

@@ -23,7 +23,7 @@ historique:
   - quand: '2026-12-16T15:09+01:00'
     quoi: Publication du résumé
 ---
-Basket Napoli bat Slask Wroclaw 77 à 75 lors de la 10e journée de Eurocup, mardi 15 décembre.
+Basket Napoli bat Slask Wroclaw 77 à 75 lors de la 10e journée d'Eurocup, mardi 15 décembre.
 
 ## La fiche du match
 

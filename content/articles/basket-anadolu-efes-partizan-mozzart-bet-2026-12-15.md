@@ -23,7 +23,7 @@ historique:
   - quand: '2026-12-16T15:09+01:00'
     quoi: Publication du résumé
 ---
-Anadolu Efes bat Partizan Mozzart Bet 89 à 76 lors de la 17e journée de Euroleague, mardi 15 décembre.
+Anadolu Efes bat Partizan Mozzart Bet 89 à 76 lors de la 17e journée d'Euroleague, mardi 15 décembre.
 
 ## La fiche du match
 
