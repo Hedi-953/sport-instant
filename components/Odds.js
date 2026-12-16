@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { BK, PARIS, PAYS, RG } from "@/lib/config";
 import { oddsCols, bkName, goHref } from "@/lib/odds";
 import { useApp } from "./Providers";
+import AgeGate from "./AgeGate";
 
 // Repère les cotes qui viennent de monter (↑) ou de baisser (↓)
 export function useMoves(m) {
@@ -34,7 +35,7 @@ export function Cell({ v, mv, best }) {
 // Comparateur de cotes : affiché seulement dans les pays où les paris en ligne privés sont autorisés.
 // Sur la page d'un match, les cotes se mettent à jour toutes les 30 s (en direct) ou 2 min (avant le match).
 export default function Odds({ m: initial }) {
-  const { pays, profile } = useApp();
+  const { pays, profile, isAdult } = useApp();
   const [m, setM] = useState(initial);
   const moves = useMoves(m);
   useEffect(() => {
@@ -51,6 +52,7 @@ export default function Odds({ m: initial }) {
   if (m.st === "done") return <><h2 className="h4">Cotes</h2><p className="note">Paris fermés sur ce match.</p></>;
   if (!PARIS[pays]) return <><h2 className="h4">Cotes</h2><p className="note">Comparateur non affiché en {PAYS[pays]} : les paris en ligne y sont réservés à un opérateur d'État ou interdits.</p></>;
   if (m.oddsReal && pays !== "FR") return <><h2 className="h4">Cotes</h2><p className="note">Pour l'instant, seules les cotes des opérateurs agréés en France sont affichées.</p></>;
+  if (!isAdult) return <><h2 className="h4">Comparateur de cotes</h2><AgeGate /></>;
   const { c, lab, best, top } = oddsCols(m);
   const mine = profile && profile.operator >= 0 ? m.o.findIndex((_, b) => bkName(m, b) === BK[profile.operator]) : -1;
   return (

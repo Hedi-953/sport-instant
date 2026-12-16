@@ -28,11 +28,14 @@ ajoute la variable (les noms sont dans `.env.example`), puis « Redeploy ».
 
 1. Crée un projet sur **supabase.com**.
 2. « SQL Editor » > « New query » > colle tout le fichier `supabase/schema.sql` > « Run ».
-3. « Authentication » > « URL Configuration » : mets l'adresse de ton site dans « Site URL ».
+3. « Authentication » > « URL Configuration » : mets l'adresse de ton site dans « Site URL » (ex. `https://sport-instant.vercel.app`)
+   et ajoute `https://sport-instant.vercel.app/**` dans « Redirect URLs ».
+   Facultatif, pour le bouton « Continuer avec Google » : « Authentication » > « Sign In / Providers » > Google (il faut un identifiant OAuth créé dans Google Cloud ; Supabase explique la marche à suivre sur cette page).
 4. « Project Settings » > « API » : copie dans Vercel
    - `NEXT_PUBLIC_SUPABASE_URL` (Project URL)
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (clé anon public)
    - `SUPABASE_SERVICE_ROLE_KEY` (clé service_role, **secrète**)
+5. Dans Vercel : « Redeploy ». Le menu « Mon compte » permet ensuite de se connecter, choisir son pays, retrouver ses favoris sur tous ses appareils et supprimer son compte.
 
 Pour distribuer les points d'un match terminé, dans « SQL Editor » :
 `select settle_match('1', 0);` (identifiant du match, puis 0 = victoire du 1er, 1 = nul, 2 = victoire du 2e).
@@ -105,7 +108,7 @@ Next.js 15 (App Router). `npm install`, puis `npm run dev` et ouvre http://local
 - **Pages équipe et compétition** : `/equipe/...` et `/competition/...` (classement, calendrier, derniers résultats). Données réelles pour le football si Sportmonks est branché, exemples sinon.
 - **Fiche de match** : statistiques, forme récente, face-à-face.
 - **Appli installable** : barre d'onglets sur téléphone, bouton « Installer l'appli ».
-- **Ligues privées et badges** dans « Pronos entre amis ». **À faire une fois** : dans Supabase > SQL Editor, coller et lancer `supabase/ligues.sql` (après `schema.sql`).
+- **Ligues privées et badges** dans « Pronos entre amis » (tables incluses dans `supabase/schema.sql`).
 
 ## Cotes en direct et redirection vers les opérateurs
 

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { TvLine } from "./Tv";
 import Fav from "./Fav";
 import OddsLine from "./OddsLine";
+import AgeGate from "./AgeGate";
+import { PARIS } from "@/lib/config";
 import { useApp } from "./Providers";
 import { useLive } from "./Live";
 import { slugify } from "@/lib/slug";
@@ -23,7 +25,7 @@ function Team({ m, name, score }) {
 
 export default function MatchList() {
   const { matches, changed } = useLive();
-  const { isFav } = useApp();
+  const { isFav, isAdult, pays } = useApp();
   const [sport, setSport] = useState("Tous");
   // Le football reste toujours dans les filtres, même un jour sans match
   const sports = ["Tous", ...new Set(["Football", ...matches.map(m => m.s)])];
@@ -34,6 +36,7 @@ export default function MatchList() {
       <div className="chips" role="group" aria-label="Filtrer par sport">
         {sports.map(s => <button key={s} type="button" aria-pressed={s === sport} onClick={() => setSport(s)}>{s}</button>)}
       </div>
+      {!isAdult && PARIS[pays] && matches.some(m => m.o && m.st !== "done") && <AgeGate small />}
       {!shown.length && <p className="note">Aucun match de {sport.toLowerCase()} prévu pour le moment dans les compétitions suivies.</p>}
       {shown.map(m => {
         const sc = m.sh != null;

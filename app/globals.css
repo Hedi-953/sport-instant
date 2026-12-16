@@ -258,3 +258,16 @@ table.odds td.up,table.odds td.down{font-weight:800}
 @media(prefers-reduced-motion:no-preference){.up,.down{animation:fl 2s}}
 a.bet{display:inline-block;background:var(--acc);color:#0d1b3d;font-weight:700;border-radius:8px;padding:4px 12px;text-decoration:none;font-size:14px}
 @media(max-width:520px){.oline{margin-left:0}}
+
+/* ---- comptes ---- */
+.btn.google{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid var(--line)}
+.btn.google span{font-weight:800;color:#4285f4;font-size:18px}
+.or{margin:10px 0}
+.gate{background:var(--card);border-radius:12px;padding:14px 16px}
+.gate p{margin:0 0 10px}
+button.age{border:1px dashed var(--acc);background:none;color:var(--acc);font-weight:700;padding:0 14px}
+button.age.small{min-height:36px;font-size:14px}
+.tbl.danger{border:1px solid #d6334a55}
+.btn.del{background:#d6334a;color:#fff}
+.btn.del:disabled{opacity:.4;cursor:not-allowed}
+.gate-s{margin:0 0 14px}

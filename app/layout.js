@@ -38,6 +38,7 @@ export default function RootLayout({ children }) {
                   <Link href="/#matchs">Matchs du jour</Link>
                   <Link href="/pronos">Pronos entre amis</Link>
                   <Link href="/articles">Articles</Link>
+                  <Link href="/compte">Mon compte</Link>
                 </div>
                 <CountryPicker />
               </nav>

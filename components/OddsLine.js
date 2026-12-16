@@ -6,9 +6,10 @@ import { useMoves } from "./Odds";
 
 // Meilleures cotes d'un match, directement dans la liste, avec redirection vers l'opérateur
 export default function OddsLine({ m }) {
-  const { pays } = useApp();
+  const { pays, isAdult } = useApp();
   const moves = useMoves(m);
   if (!m.o || m.st === "done" || !PARIS[pays] || (m.oddsReal && pays !== "FR")) return null;
+  if (!isAdult) return null; // un seul bandeau 18+ au-dessus de la liste
   const { c, best, top } = oddsCols(m);
   const short = m.ol || ["1", "N", "2"];
   const who = c.map((i, k) => m.o.findIndex(r => r[i] === best[k]));
