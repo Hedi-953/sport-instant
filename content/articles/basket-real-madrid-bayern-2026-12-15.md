@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508747
 competition: Euroleague
 kickoff: '2026-12-15T19:45:00.000Z'
+equipes:
+  - "Real Madrid"
+  - "Bayern"
+score: 99-100
+etat: done
 empreinte: c7b27a87af89
 suivi:
   etat: done

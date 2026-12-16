@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519872
 competition: NBA
 kickoff: '2026-12-15T00:00:00.000Z'
+equipes:
+  - "Orlando Magic"
+  - "Philadelphia 76ers"
+score: 133-101
+etat: done
 empreinte: 66e9deadfb22
 suivi:
   etat: done

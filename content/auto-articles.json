@@ -4,12 +4,98 @@
   "max_par_passage": 40,
   "avant_match_heures": 48,
   "competitions": {
-    "Football": ["*"],
-    "Basket": ["NBA", "-G League", "Euroleague", "Eurocup", "LNB", "Betclic Elite"],
-    "Rugby": ["Top 14", "Pro D2", "Champions Cup", "Six Nations", "Premiership"],
-    "Handball": ["Starligue", "EHF Champions League", "EHF European League"],
-    "Volley": ["Ligue A", "CEV Champions League"],
-    "MMA": ["UFC", "PFL"],
-    "Sport auto": ["*"]
+    "Football": [
+      "*"
+    ],
+    "Basket": [
+      "NBA",
+      "-G League",
+      "Euroleague",
+      "Eurocup",
+      "LNB",
+      "Betclic Elite"
+    ],
+    "Rugby": [
+      "Top 14",
+      "Pro D2",
+      "Champions Cup",
+      "Six Nations",
+      "Premiership"
+    ],
+    "Handball": [
+      "Starligue",
+      "EHF Champions League",
+      "EHF European League"
+    ],
+    "Volley": [
+      "Ligue A",
+      "CEV Champions League"
+    ],
+    "MMA": [
+      "UFC",
+      "PFL"
+    ],
+    "Sport auto": [
+      "*"
+    ]
+  },
+  "_grandes_affiches": "Articles longs (6-7 min) rédigés par Claude à partir des données, seulement si ANTHROPIC_API_KEY est dans les secrets GitHub. Une règle = une compétition, et si 'equipes' est rempli, seulement les matchs d'une de ces équipes. 'max_par_passage' limite le coût (environ 0,15 € par article).",
+  "grandes_affiches": {
+    "max_par_passage": 8,
+    "regles": [
+      {
+        "competition": "Euroleague"
+      },
+      {
+        "competition": "NBA",
+        "equipes": [
+          "Spurs",
+          "Lakers",
+          "Celtics",
+          "Warriors",
+          "Knicks",
+          "Thunder",
+          "Nuggets",
+          "Cavaliers"
+        ]
+      },
+      {
+        "competition": "Top 14"
+      },
+      {
+        "competition": "Champions Cup"
+      },
+      {
+        "competition": "Six Nations"
+      },
+      {
+        "competition": "Ligue 1"
+      },
+      {
+        "competition": "Champions League"
+      },
+      {
+        "competition": "Premier League"
+      },
+      {
+        "competition": "Premiership",
+        "sport": "Football",
+        "equipes": [
+          "Celtic",
+          "Rangers"
+        ]
+      },
+      {
+        "competition": "Superliga",
+        "equipes": [
+          "København",
+          "Brøndby",
+          "Midtjylland"
+        ]
+      },
+      {
+        "competition": "UFC"
+      }
+    ]
   }
 }

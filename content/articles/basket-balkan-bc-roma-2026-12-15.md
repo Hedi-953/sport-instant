@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-503611
 competition: Eurocup
 kickoff: '2026-12-15T17:00:00.000Z'
+equipes:
+  - "Balkan"
+  - "BC Roma"
+score: 57-79
+etat: done
 empreinte: d9c55318a97d
 suivi:
   etat: done

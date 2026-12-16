@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519874
 competition: NBA
 kickoff: '2026-12-15T00:00:00.000Z'
+equipes:
+  - "Charlotte Hornets"
+  - "Toronto Raptors"
+score: 110-99
+etat: done
 empreinte: f8e1dfff0bbe
 suivi:
   etat: done

@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519880
 competition: NBA
 kickoff: '2026-12-15T02:00:00.000Z'
+equipes:
+  - "Phoenix Suns"
+  - "Atlanta Hawks"
+score: 124-106
+etat: done
 empreinte: 4aac83627a4f
 suivi:
   etat: done

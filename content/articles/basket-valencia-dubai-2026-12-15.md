@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508744
 competition: Euroleague
 kickoff: '2026-12-15T19:30:00.000Z'
+equipes:
+  - "Valencia"
+  - "Dubai"
+score: 94-77
+etat: done
 empreinte: 059105641f38
 suivi:
   etat: done

@@ -5,6 +5,7 @@
 # Pour l'arrêter : onglet « Actions » du dépôt > « Articles automatiques » > « ... » > « Disable workflow ».
 # Pour le lancer tout de suite : même page > « Run workflow ».
 # Clés nécessaires (Settings > Secrets and variables > Actions) : SPORTMONKS_TOKEN, APISPORTS_KEY.
+# Facultatif : ANTHROPIC_API_KEY pour les articles longs des grandes affiches (content/auto-articles.json).
 name: Articles automatiques
 
 on:
@@ -22,7 +23,7 @@ concurrency:
 jobs:
   articles:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +37,7 @@ jobs:
         env:
           SPORTMONKS_TOKEN: ${{ secrets.SPORTMONKS_TOKEN }}
           APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/auto-articles.mjs
       - name: Publier s'il y a du nouveau
         run: |

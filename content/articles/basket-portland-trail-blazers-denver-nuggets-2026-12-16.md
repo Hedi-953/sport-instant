@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519884
 competition: NBA
 kickoff: '2026-12-16T04:00:00.000Z'
+equipes:
+  - "Portland Trail Blazers"
+  - "Denver Nuggets"
+score: 111-120
+etat: done
 empreinte: 5337abe13f24
 suivi:
   etat: done

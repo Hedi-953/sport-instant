@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-503610
 competition: Eurocup
 kickoff: '2026-12-15T19:00:00.000Z'
+equipes:
+  - "Basket Napoli"
+  - "Slask Wroclaw"
+score: 77-75
+etat: done
 empreinte: 59123a5609dc
 suivi:
   etat: done

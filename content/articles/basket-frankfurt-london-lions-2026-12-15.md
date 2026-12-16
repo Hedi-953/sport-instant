@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-503612
 competition: Eurocup
 kickoff: '2026-12-15T18:30:00.000Z'
+equipes:
+  - "Frankfurt"
+  - "London Lions"
+score: 88-89
+etat: done
 empreinte: a5e47ed6f469
 suivi:
   etat: done

@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519882
 competition: NBA
 kickoff: '2026-12-15T03:00:00.000Z'
+equipes:
+  - "Los Angeles Lakers"
+  - "New Orleans Pelicans"
+score: 111-103
+etat: done
 empreinte: 1f757c156fa8
 suivi:
   etat: done
