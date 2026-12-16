@@ -6,6 +6,9 @@ import { TvLine, TvAll } from "@/components/Tv";
 import Odds from "@/components/Odds";
 import Prono from "@/components/Prono";
 import Ad from "@/components/Ad";
+import { MatchExtra } from "@/components/Extra";
+import LiveRefresh from "@/components/LiveRefresh";
+import { getMatchExtra } from "@/lib/teams";
 
 export const revalidate = 30;
 
@@ -19,6 +22,7 @@ export default async function MatchPage({ params }) {
   const { id } = await params;
   const { match: m, sample } = await getMatch(id);
   if (!m) notFound();
+  const extra = await getMatchExtra(m, sample).catch(() => null);
   return (
     <main className="band">
       <div className="wrap grid">
@@ -28,7 +32,9 @@ export default async function MatchPage({ params }) {
           <h1>{m.race ? m.h : `${m.h} ${m.sh ?? ""} – ${m.sa ?? ""} ${m.a}`}</h1>
           <p className={`when ${m.st === "live" ? "live" : ""}`} style={{ fontWeight: 700 }}>{m.st === "live" ? "En direct · " : ""}{m.t}{m.race ? ` · ${m.a}` : ""}</p>
           <TvLine m={m} />
+          <LiveRefresh live={m.st === "live"} />
           <Events m={m} />
+          <MatchExtra m={m} x={extra} />
           <Lineups m={m} />
           <Odds m={m} />
           <Prono m={m} />

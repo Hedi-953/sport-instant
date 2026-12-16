@@ -4,6 +4,8 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { BK } from "@/lib/config";
 import { useApp } from "@/components/Providers";
+import Leagues from "./Leagues";
+import Badges, { computeBadges } from "./Badges";
 
 function OperatorFields({ op, setOp, adult, setAdult }) {
   return (
@@ -30,11 +32,15 @@ export default function PronosClient() {
   const [bets, setBets] = useState([]);
   const [board, setBoard] = useState([]);
   const [code, setCode] = useState("");
+  const [allBets, setAllBets] = useState([]);
+  const [leagues, setLeagues] = useState([]);
 
   async function loadAll() {
     if (!profile) return;
     const { data: b } = await supabase.from("bets").select("*").order("created_at", { ascending: false }).limit(20);
     setBets(b || []);
+    const { data: all } = await supabase.from("bets").select("result,odd,created_at");
+    setAllBets(all || []);
     const { data: f } = await supabase.from("friendships").select("friend_id");
     const ids = [profile.id, ...(f || []).map(x => x.friend_id)];
     const { data: p } = await supabase.from("profiles").select("id,pseudo,points").in("id", ids).order("points", { ascending: false });
@@ -106,8 +112,13 @@ export default function PronosClient() {
     try { await navigator.clipboard.writeText(t); setMsg("Invitation copiée, envoie-la à tes amis !"); } catch { setMsg(t); }
   }
 
+  const first = list => list.length > 1 && list[0].id === profile.id;
+  const top = first(board) || leagues.some(l => first(l.members));
+  const badges = computeBadges({ bets: allBets, top, inLeague: leagues.length > 0 });
+
   return (
     <div className="pgrid">
+      <div>
       <div className="acc">
         <h3>Salut {profile.pseudo}</h3>
         <div className="pts">{profile.points.toLocaleString("fr-FR")}</div><p className="note">points disponibles</p>
@@ -123,6 +134,8 @@ export default function PronosClient() {
         <p className="note">{msg}</p>
         <button type="button" className="ghost" onClick={() => supabase.auth.signOut()}>Se déconnecter</button>
       </div>
+      <Badges list={badges} />
+      </div>
       <div className="tbl">
         <h3>Classement de ta bande</h3>
         <table><tbody>{board.map((f, i) => <tr key={f.id} className={f.id === profile.id ? "me" : ""}><td>{i + 1}. {f.pseudo}{f.id === profile.id ? " (toi)" : ""}</td><td>{f.points.toLocaleString("fr-FR")} pts</td></tr>)}</tbody></table>
@@ -132,6 +145,7 @@ export default function PronosClient() {
           <input id="code" value={code} onChange={e => setCode(e.target.value)} maxLength={6} />
           <button className="btn">Ajouter</button>
         </form>
+        <Leagues session={session} profile={profile} onLoad={setLeagues} />
       </div>
     </div>
   );

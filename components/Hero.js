@@ -1,6 +1,6 @@
 import Board from "./Board";
 
-export default function Hero({ m }) {
+export default function Hero() {
   return (
     <section className="hero" aria-label="Match à la une">
       <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Stade de football illuminé la nuit">
@@ -31,7 +31,7 @@ export default function Hero({ m }) {
         <circle cx="466" cy="342" r="9" fill="#fff" />
         <path d="M462 338 l5 -2 l4 4 l-2 5 l-5 0 z" fill="#1b2a22" />
       </svg>
-      <Board m={m} />
+      <Board />
     </section>
   );
 }

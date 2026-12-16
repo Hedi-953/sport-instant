@@ -1,4 +1,11 @@
 import "./globals.css";
+import { Poppins } from "next/font/google";
+import Search from "@/components/Search";
+import TabBar from "@/components/TabBar";
+import Pwa from "@/components/Pwa";
+
+// Police hébergée par le site lui-même : plus rapide, et aucun appel à Google pour les visiteurs
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], display: "swap", variable: "--poppins" });
 import Link from "next/link";
 import Providers from "@/components/Providers";
 import CountryPicker from "@/components/CountryPicker";
@@ -6,18 +13,17 @@ import Ad, { AnchorAd } from "@/components/Ad";
 import ConsentProvider, { ManageCookies } from "@/components/Consent";
 import { RG } from "@/lib/config";
 
+export const viewport = { themeColor: "#0d1b3d" };
+
 export const metadata = {
+  appleWebApp: { capable: true, title: "Sport Instant", statusBarStyle: "black-translucent" },
   title: { default: "Sport Instant", template: "%s · Sport Instant" },
   description: "Résultats sportifs en direct, chaînes TV par pays, temps forts, compositions, comparateur de cotes et pronos gratuits entre amis.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" />
-      </head>
+    <html lang="fr" className={poppins.variable}>
       <body>
         <Providers>
           <ConsentProvider>
@@ -26,7 +32,9 @@ export default function RootLayout({ children }) {
             <div className="wrap">
               <nav>
                 <Link className="logo" href="/">SPORT<span>INSTANT</span></Link>
+                <Search />
                 <div className="links">
+                  <Link href="/#favoris">Mes favoris</Link>
                   <Link href="/#matchs">Matchs du jour</Link>
                   <Link href="/pronos">Pronos entre amis</Link>
                   <Link href="/articles">Articles</Link>
@@ -50,6 +58,8 @@ export default function RootLayout({ children }) {
             </div>
           </footer>
           <AnchorAd />
+          <TabBar />
+          <Pwa />
           </ConsentProvider>
         </Providers>
       </body>

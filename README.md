@@ -96,3 +96,13 @@ Le texte de l'article. Une ligne qui commence par ## devient un intertitre.
 ## Pour un développeur
 
 Next.js 15 (App Router). `npm install`, puis `npm run dev` et ouvre http://localhost:3000.
+
+## Nouveautés (décembre 2026)
+
+- **Scores en direct** : la page d'accueil se met à jour toute seule toutes les 30 s pendant les matchs (et la page d'un match en cours aussi).
+- **Favoris** : étoile à côté de chaque équipe, et sports suivis dans « Mes favoris ». Enregistrés sur l'appareil du visiteur.
+- **Recherche** : barre en haut de toutes les pages (équipes, joueurs, compétitions).
+- **Pages équipe et compétition** : `/equipe/...` et `/competition/...` (classement, calendrier, derniers résultats). Données réelles pour le football si Sportmonks est branché, exemples sinon.
+- **Fiche de match** : statistiques, forme récente, face-à-face.
+- **Appli installable** : barre d'onglets sur téléphone, bouton « Installer l'appli ».
+- **Ligues privées et badges** dans « Pronos entre amis ». **À faire une fois** : dans Supabase > SQL Editor, coller et lancer `supabase/ligues.sql` (après `schema.sql`).
