@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useApp } from "./Providers";
 import { useLive } from "./Live";
 import InstallApp from "./InstallApp";
+import { AlertSettings } from "./Alerts";
 
 export default function Favorites() {
   const { fav, toggleFav, isFav } = useApp();
@@ -29,6 +30,7 @@ export default function Favorites() {
         ) : (
           <p className="note">{fav.t.length || fav.s.length ? "Pas de match de tes favoris aujourd'hui." : "Aucun favori pour l'instant. Touche l'étoile ☆ à côté d'une équipe, ou un sport ci-dessus : ses matchs s'afficheront ici, et en premier dans la liste."}</p>
         )}
+        <AlertSettings />
         <InstallApp />
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useConsent } from "./Consent";
+import { useApp } from "./Providers";
 
 // Emplacement publicitaire. Tant que NEXT_PUBLIC_ADSENSE_CLIENT et le numéro d'emplacement
 // ne sont pas renseignés, un cadre gris montre où la pub apparaîtra.
@@ -15,7 +16,8 @@ const SLOTS = {
 export default function Ad({ place, title, text, className = "" }) {
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
   const { ads } = useConsent();
-  const slot = ads ? SLOTS[place] : undefined;
+  const { isPremium } = useApp();
+  const slot = ads && !isPremium ? SLOTS[place] : undefined;
   const done = useRef(false);
   useEffect(() => {
     if (client && slot && !done.current) {
@@ -24,6 +26,7 @@ export default function Ad({ place, title, text, className = "" }) {
     }
   }, [client, slot]);
 
+  if (isPremium) return null; // Premium : aucune publicité
   if (client && slot) {
     return <ins className={`adsbygoogle ${className}`} style={{ display: "block" }} data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />;
   }
@@ -32,7 +35,8 @@ export default function Ad({ place, title, text, className = "" }) {
 
 export function AnchorAd() {
   const [open, setOpen] = useState(true);
-  if (!open) return null;
+  const { isPremium } = useApp();
+  if (!open || isPremium) return null;
   return (
     <div id="anchor">
       <Ad place="anchor" title="Publicité 320 × 50" text="Barre collante mobile" />

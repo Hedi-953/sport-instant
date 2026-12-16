@@ -1,5 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useApp } from "./Providers";
+import { alert } from "./Alerts";
 
 const LiveCtx = createContext(null);
 export const useLive = () => useContext(LiveCtx);
@@ -11,6 +13,9 @@ export default function LiveProvider({ initial, children }) {
   const [at, setAt] = useState(() => Date.now());
   const [changed, setChanged] = useState({});
   const prev = useRef(initial);
+  const { isFav } = useApp();
+  const favRef = useRef(isFav);
+  favRef.current = isFav;
 
   useEffect(() => {
     let stop = false;
@@ -28,7 +33,22 @@ export default function LiveProvider({ initial, children }) {
         const { matches: next } = await r.json();
         const old = Object.fromEntries(prev.current.map(m => [m.id, m]));
         const ch = {};
-        for (const m of next) { const o = old[m.id]; if (o && o.sh != null && (o.sh !== m.sh || o.sa !== m.sa)) ch[m.id] = Date.now(); }
+        for (const m of next) {
+          const o = old[m.id];
+          if (!o) continue;
+          const name = m.race ? m.h : `${m.h} ${m.sh ?? ""} – ${m.sa ?? ""} ${m.a}`;
+          if (o.sh != null && (o.sh !== m.sh || o.sa !== m.sa)) {
+            ch[m.id] = Date.now();
+            if (favRef.current(m) && (m.sh > o.sh || m.sa > o.sa)) {
+              const who = m.sh > o.sh ? m.h : m.a, last = [...(m.ev || [])].reverse().find(e => /but|goal|essai/i.test(e[1]));
+              alert({ title: `${m.s === "Football" ? "⚽ But" : "📈 Ça bouge"} ! ${name}`, body: last ? `${last[2]} · ${last[0]}` : `Pour ${who}`, url: `/match/${m.id}`, tag: `but-${m.id}` });
+            }
+          }
+          if (!o.lu?.off && m.lu?.off && favRef.current(m))
+            alert({ title: `📋 Compos officielles : ${m.h} – ${m.a}`, body: "Les équipes de départ sont tombées.", url: `/match/${m.id}`, tag: `compo-${m.id}` });
+          if (o.st === "next" && m.st === "live" && favRef.current(m))
+            alert({ title: `▶️ C'est parti : ${m.race ? m.h : `${m.h} – ${m.a}`}`, body: "Le match vient de commencer.", url: `/match/${m.id}`, tag: `ko-${m.id}` });
+        }
         prev.current = next;
         setMatches(next); setAt(Date.now()); if (Object.keys(ch).length) setChanged(c => ({ ...c, ...ch }));
       } catch {}

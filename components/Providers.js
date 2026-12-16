@@ -46,6 +46,7 @@ export default function Providers({ children }) {
 
   // Âge : un compte majeur, ou une confirmation sur l'appareil
   const isAdult = !!profile?.adult || adult18;
+  const isPremium = !!profile?.premium_until && new Date(profile.premium_until) > new Date();
   const confirmAdult = () => { setAdult18(true); write("si-18", true); if (prof.current && !prof.current.adult) saveProfile({ adult: true }); };
 
   const loadProfile = useCallback(async s => {
@@ -72,7 +73,7 @@ export default function Providers({ children }) {
   const refresh = () => loadProfile(session);
 
   return (
-    <Ctx.Provider value={{ pays, setPays, session, profile, refresh, saveProfile, enabled: !!supabase, fav, toggleFav, isFav, isAdult, confirmAdult }}>
+    <Ctx.Provider value={{ pays, setPays, session, profile, refresh, saveProfile, enabled: !!supabase, fav, toggleFav, isFav, isAdult, confirmAdult, isPremium }}>
       {children}
     </Ctx.Provider>
   );

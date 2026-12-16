@@ -1,6 +1,6 @@
 // Service worker de Sport Instant : les pages passent toujours par le réseau (scores frais),
 // et la dernière version vue reste disponible hors connexion.
-const CACHE = "si-v1";
+const CACHE = "si-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -12,4 +12,15 @@ self.addEventListener("fetch", e => {
       return res;
     }).catch(() => caches.match(r))
   );
+});
+
+// Clic sur une alerte : ouvre la page du match
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = e.notification.data?.url || "/";
+  e.waitUntil(self.clients.matchAll({ type: "window" }).then(list => {
+    const w = list.find(c => "focus" in c);
+    if (w) { w.navigate(url); return w.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });

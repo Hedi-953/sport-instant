@@ -27,7 +27,7 @@ export default function PronosClient() {
     setAllBets(all || []);
     const { data: f } = await supabase.from("friendships").select("friend_id");
     const ids = [profile.id, ...(f || []).map(x => x.friend_id)];
-    const { data: p } = await supabase.from("profiles").select("id,pseudo,points").in("id", ids).order("points", { ascending: false });
+    const { data: p } = await supabase.from("profiles").select("id,pseudo,points,premium_until").in("id", ids).order("points", { ascending: false });
     setBoard(p || []);
   }
   useEffect(() => { loadAll(); }, [profile]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -83,7 +83,7 @@ export default function PronosClient() {
       </div>
       <div className="tbl">
         <h3>Classement de ta bande</h3>
-        <table><tbody>{board.map((f, i) => <tr key={f.id} className={f.id === profile.id ? "me" : ""}><td>{i + 1}. {f.pseudo}{f.id === profile.id ? " (toi)" : ""}</td><td>{f.points.toLocaleString("fr-FR")} pts</td></tr>)}</tbody></table>
+        <table><tbody>{board.map((f, i) => <tr key={f.id} className={f.id === profile.id ? "me" : ""}><td>{i + 1}. {f.pseudo}{f.premium_until && new Date(f.premium_until) > new Date() && <span className="prem" title="Premium"> ⭐</span>}{f.id === profile.id ? " (toi)" : ""}</td><td>{f.points.toLocaleString("fr-FR")} pts</td></tr>)}</tbody></table>
         <button type="button" className="ghost" onClick={invite}>Inviter un ami (code {profile.invite_code})</button>
         <form onSubmit={addFriend} className="stake">
           <label htmlFor="code">Code d'un ami</label>

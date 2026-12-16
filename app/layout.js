@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import Search from "@/components/Search";
 import TabBar from "@/components/TabBar";
 import Pwa from "@/components/Pwa";
+import Toasts from "@/components/Alerts";
 
 // Police hébergée par le site lui-même : plus rapide, et aucun appel à Google pour les visiteurs
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], display: "swap", variable: "--poppins" });
@@ -38,6 +39,8 @@ export default function RootLayout({ children }) {
                   <Link href="/#matchs">Matchs du jour</Link>
                   <Link href="/pronos">Pronos entre amis</Link>
                   <Link href="/articles">Articles</Link>
+                  <Link href="/competitions">Classements</Link>
+                  <Link href="/premium">Premium</Link>
                   <Link href="/compte">Mon compte</Link>
                 </div>
                 <CountryPicker />
@@ -61,6 +64,7 @@ export default function RootLayout({ children }) {
           <AnchorAd />
           <TabBar />
           <Pwa />
+          <Toasts />
           </ConsentProvider>
         </Providers>
       </body>

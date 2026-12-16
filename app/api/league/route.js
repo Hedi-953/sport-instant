@@ -18,7 +18,7 @@ export async function GET(req) {
   for (const r of data || []) {
     let l = leagues.find(x => x.id === r.league_id);
     if (!l) leagues.push(l = { id: r.league_id, name: r.name, code: r.code, owner: r.is_owner, members: [] });
-    l.members.push({ id: r.member, pseudo: r.pseudo, points: r.points });
+    l.members.push({ id: r.member, pseudo: r.pseudo, points: r.points, premium: !!r.premium });
   }
   return Response.json({ leagues });
 }

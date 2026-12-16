@@ -38,7 +38,7 @@ export default function Leagues({ session, profile, onLoad }) {
         <div className="lg"><label htmlFor="league" className="sr">Ligue affichée</label>
           <select id="league" value={cur} onChange={e => setCur(+e.target.value)}>{leagues.map((x, i) => <option key={x.id} value={i}>{x.name} ({x.members.length} membres)</option>)}</select></div>
         <p className="note">Code d'invitation : <span className="code">{l.code}</span></p>
-        <table><tbody>{l.members.map((m, i) => <tr key={m.id} className={m.id === profile.id ? "me" : ""}><td>{i + 1}. {m.pseudo}{m.id === profile.id ? " (toi)" : ""}</td><td>{m.points.toLocaleString("fr-FR")} pts</td></tr>)}</tbody></table>
+        <table><tbody>{l.members.map((m, i) => <tr key={m.id} className={m.id === profile.id ? "me" : ""}><td>{i + 1}. {m.pseudo}{m.premium && <span className="prem" title="Premium"> ⭐</span>}{m.id === profile.id ? " (toi)" : ""}</td><td>{m.points.toLocaleString("fr-FR")} pts</td></tr>)}</tbody></table>
         {l.members.length < 2 && <p className="note">Tu es seul pour l'instant : partage le code à tes amis.</p>}
         <button type="button" className="ghost" onClick={() => invite(l)}>Inviter des amis</button>{" "}
         <button type="button" className="ghost" onClick={() => act({ action: "leave", id: l.id }, () => "Tu as quitté la ligue.").then(() => setCur(0))}>Quitter</button>

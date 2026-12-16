@@ -117,3 +117,13 @@ Next.js 15 (App Router). `npm install`, puis `npm run dev` et ouvre http://local
 - **Vraies cotes** : crée un compte sur https://the-odds-api.com, puis ajoute dans Vercel `ODDS_API_KEY` (et éventuellement `ODDS_REFRESH`, `ODDS_SPORTS`). Région « fr » = opérateurs agréés par l'ANJ.
   Le plan gratuit (500 crédits par mois) suffit pour tester avec une mise à jour toutes les 10 min ; pour du vrai direct (30 à 60 s), il faut un plan payant.
 - **Liens d'affiliation** : variable `BOOKMAKER_LINKS` dans Vercel, par ex. `winamax_fr=https://...,betclic_fr=https://...`. Tous les clics passent par `/go/...`, ce qui permet de changer un lien sans toucher au code. Sans lien d'affiliation, le bouton envoie sur le site officiel de l'opérateur (sans commission).
+
+## Nouveautés (comptes, alertes, Premium…)
+
+- **Base de données** : après `supabase/schema.sql`, lance aussi `supabase/v2.sql` (Premium, newsletter, pronos de la communauté). Il peut être relancé sans risque.
+- **Alertes** (Mes favoris > Activer les alertes) : but, compos officielles et coup d'envoi des équipes et sports favoris. Elles marchent quand le site est ouvert ; les vraies notifications « push » (site fermé) demanderont un service d'envoi.
+- **Classements** : `/competitions` liste toutes les compétitions ; `/sitemap.xml` aide Google à les trouver.
+- **Newsletter du week-end** : inscription (table `newsletter`) et aperçu sur `/newsletter`. L'envoi automatique du vendredi se branchera avec Brevo ou Resend.
+- **Avant-match** : `/avant-match/<id>`, page à partager avec une image générée automatiquement (`/api/og/<id>`).
+- **Pronos de la communauté** : pourcentage par issue, calculé sur les pronos gratuits.
+- **Premium** : `/premium`. En mode privé, l'activation est gratuite (paiement fictif) pour tester ; une fois le site public, la route refuse tant qu'un vrai paiement (Stripe) n'est pas branché. Premium masque toutes les publicités.

@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import MatchList from "@/components/MatchList";
 import LiveProvider, { Updated } from "@/components/Live";
 import Favorites from "@/components/Favorites";
+import Newsletter from "@/components/Newsletter";
 import Ad from "@/components/Ad";
 import ArtCard from "@/components/ArtCard";
 import { getMatches } from "@/lib/data";
@@ -48,6 +49,7 @@ export default async function Home() {
             {arts.slice(2).map(a => <ArtCard key={a.slug} a={a} />)}
           </div>
           <p><Link className="back" href="/articles">Tous les articles →</Link></p>
+          <Newsletter />
         </div>
       </section>
     </main>

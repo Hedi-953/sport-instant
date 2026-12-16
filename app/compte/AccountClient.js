@@ -7,7 +7,7 @@ import { useApp } from "@/components/Providers";
 import { Login, CreateProfile } from "@/components/Account";
 
 export default function AccountClient() {
-  const { session, profile, enabled, pays, setPays, saveProfile, fav, toggleFav, confirmAdult } = useApp();
+  const { session, profile, enabled, pays, setPays, saveProfile, fav, toggleFav, confirmAdult, isPremium } = useApp();
   const [pseudo, setPseudo] = useState("");
   const [msg, setMsg] = useState("");
   const [sure, setSure] = useState("");
@@ -44,6 +44,8 @@ export default function AccountClient() {
         <label htmlFor="cp" className="note" style={{ width: "100%", marginTop: 14, display: "block" }}>Mon pays</label>
         <select id="cp" value={pays} onChange={e => setPays(e.target.value)}>{Object.entries(PAYS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <p>{profile.adult ? "✓ Majeur (18 ans ou plus) : les cotes sont affichées." : <>Cotes masquées. <button type="button" className="ghost" onClick={confirmAdult}>J'ai 18 ans ou plus</button></>}</p>
+        <p>{isPremium ? <>⭐ <b>Premium</b> jusqu'au {new Date(profile.premium_until).toLocaleDateString("fr-FR")}. <Link href="/premium">Gérer</Link></> : <Link href="/premium">Passer Premium, sans pub →</Link>}</p>
+        <p><Link href="/newsletter">Newsletter du week-end →</Link></p>
         <p className="note" role="status">{msg}</p>
         <button type="button" className="ghost" onClick={() => supabase.auth.signOut()}>Se déconnecter</button>
       </div>
