@@ -152,7 +152,13 @@ export function CreateProfile() {
     if (age == null || age < 0 || age > 120) return setMsg("Indique ta date de naissance.");
     if (!PSEUDO_RE.test(pseudo)) return setMsg("Pseudo : 3 à 20 caractères, lettres, chiffres et # - _ seulement.");
     const { error } = await supabase.from("profiles").insert({ id: session.user.id, pseudo, country, birthdate: birth, operator: age >= MIN_ODDS ? op : -1, favs: fav });
-    if (error) return setMsg(error.code === "23505" ? "Ce pseudo est déjà pris, choisis-en un autre." : "Ce pseudo ne convient pas.");
+    if (error) {
+      const t = `${error.message} ${error.details || ""}`;
+      if (error.code === "23505" && /pkey|\(id\)/.test(t)) return refresh(); // le profil existe déjà : on l'affiche
+      if (error.code === "23505") return setMsg("Ce pseudo est déjà pris, choisis-en un autre.");
+      if (error.code === "23514") return setMsg("Pseudo : 3 à 20 caractères, lettres, chiffres et # - _ seulement.");
+      return setMsg("Ça n'a pas marché, réessaie dans un instant.");
+    }
     refresh();
   }
   return (

@@ -54,25 +54,34 @@ export default function Providers({ children }) {
   const isPremium = !!profile?.premium_until && new Date(profile.premium_until) > new Date();
   const confirmAdult = () => { if (prof.current?.birthdate) return; setAdult18(true); write("si-18", true); };
 
+  // Chargement du profil. Plusieurs appels peuvent arriver en même temps (session + événement de connexion) :
+  // on n'en fait qu'un à la fois, pour ne pas essayer de créer deux fois le même profil.
+  const loading = useRef(null);
   const loadProfile = useCallback(async s => {
     if (!supabase || !s) return setProfile(null);
-    let { data } = await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle();
-    // Première connexion après l'inscription : on crée le profil avec le pseudo et la date de naissance donnés
-    const meta = s.user.user_metadata || {};
-    if (!data && meta.pseudo && meta.birthdate) {
-      const country = (() => { try { return localStorage.getItem("si-pays") || "FR"; } catch { return "FR"; } })();
-      const { data: made } = await supabase.from("profiles").insert({ id: s.user.id, pseudo: meta.pseudo, birthdate: meta.birthdate, country, favs: read("si-fav", { t: [], s: [] }) }).select().maybeSingle();
-      data = made || null; // pseudo pris entre-temps : l'écran « Dernière étape » le fera changer
-    }
-    setProfile(data);
-    if (!data) return;
-    if (data.country) { setPaysState(data.country); try { localStorage.setItem("si-pays", data.country); } catch {} }
-    // Favoris : on réunit ceux de l'appareil et ceux du compte
-    const local = read("si-fav", { t: [], s: [] });
-    const merged = { t: union(data.favs?.t, local.t), s: union(data.favs?.s, local.s) };
-    setFav(merged); write("si-fav", merged);
-    if (merged.t.length !== (data.favs?.t || []).length || merged.s.length !== (data.favs?.s || []).length)
-      await supabase.from("profiles").update({ favs: merged }).eq("id", data.id);
+    if (loading.current?.id === s.user.id) return loading.current.p;
+    const p = (async () => {
+      const get = async () => (await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle()).data;
+      let data = await get();
+      // Première connexion après l'inscription : on crée le profil avec le pseudo et la date de naissance donnés
+      const meta = s.user.user_metadata || {};
+      if (!data && meta.pseudo && meta.birthdate) {
+        const country = (() => { try { return localStorage.getItem("si-pays") || "FR"; } catch { return "FR"; } })();
+        await supabase.from("profiles").insert({ id: s.user.id, pseudo: meta.pseudo, birthdate: meta.birthdate, country, favs: read("si-fav", { t: [], s: [] }) });
+        data = await get(); // créé (ou déjà créé par un autre onglet) ; sinon pseudo pris : l'écran « Dernière étape » le fera changer
+      }
+      setProfile(data);
+      if (!data) return;
+      if (data.country) { setPaysState(data.country); try { localStorage.setItem("si-pays", data.country); } catch {} }
+      // Favoris : on réunit ceux de l'appareil et ceux du compte
+      const local = read("si-fav", { t: [], s: [] });
+      const merged = { t: union(data.favs?.t, local.t), s: union(data.favs?.s, local.s) };
+      setFav(merged); write("si-fav", merged);
+      if (merged.t.length !== (data.favs?.t || []).length || merged.s.length !== (data.favs?.s || []).length)
+        await supabase.from("profiles").update({ favs: merged }).eq("id", data.id);
+    })();
+    loading.current = { id: s.user.id, p };
+    try { await p; } finally { if (loading.current?.p === p) loading.current = null; }
   }, []);
 
   useEffect(() => {
