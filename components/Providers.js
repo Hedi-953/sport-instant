@@ -14,7 +14,8 @@ export default function Providers({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [fav, setFav] = useState({ t: [], s: [] });   // équipes et sports suivis
-  const [adult18, setAdult18] = useState(false);       // 18+ confirmé sur cet appareil (visiteur sans compte)
+  const [adult18, setAdult18] = useState(false);
+  const [recovery, setRecovery] = useState(false);  // arrivé par le lien « mot de passe oublié »       // 18+ confirmé sur cet appareil (visiteur sans compte)
   const prof = useRef(null);
   prof.current = profile;
 
@@ -66,14 +67,14 @@ export default function Providers({ children }) {
   useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => { setSession(data.session); loadProfile(data.session); });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => { setSession(s); loadProfile(s); });
+    const { data: sub } = supabase.auth.onAuthStateChange((e, s) => { if (e === "PASSWORD_RECOVERY") setRecovery(true); setSession(s); loadProfile(s); });
     return () => sub.subscription.unsubscribe();
   }, [loadProfile]);
 
   const refresh = () => loadProfile(session);
 
   return (
-    <Ctx.Provider value={{ pays, setPays, session, profile, refresh, saveProfile, enabled: !!supabase, fav, toggleFav, isFav, isAdult, confirmAdult, isPremium }}>
+    <Ctx.Provider value={{ pays, setPays, session, profile, refresh, saveProfile, enabled: !!supabase, fav, toggleFav, isFav, isAdult, confirmAdult, isPremium, recovery, setRecovery }}>
       {children}
     </Ctx.Provider>
   );

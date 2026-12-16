@@ -312,3 +312,18 @@ button.age.small{min-height:36px;font-size:14px}
 .toast{display:block;background:var(--deep);color:#fff;border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px #0006;text-decoration:none;font-size:14px}
 .toast b{display:block;font-size:15px;margin-bottom:2px}
 @media(max-width:700px){.toasts{bottom:140px;right:12px}}
+/* ---- inscription ---- */
+.lform{display:flex;flex-direction:column;gap:6px;max-width:440px}
+.acc .lform input:not([type=checkbox]),.lform input:not([type=checkbox]){width:100%}
+.lform .chk{display:flex;align-items:center;gap:8px;flex-direction:row}
+.lab{display:block;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+.two input{width:100%}
+form.two{grid-template-columns:1fr 1fr auto;max-width:560px;align-items:end}
+@media(max-width:520px){.two,form.two{grid-template-columns:1fr}}
+.lform .btn{align-self:flex-start;margin-top:10px}
+.linkb{background:none;border:0;padding:0;min-height:32px;color:var(--turq);text-decoration:underline;font-size:14px;text-align:left}
+.alt-links{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.login .tabs2{max-width:440px}
+.login .tabs2 button{color:inherit;border-color:#ffffff55}
+.login .tabs2 button[aria-pressed=true]{background:var(--turq);color:#0d1b3d;border-color:var(--turq)}
