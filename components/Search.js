@@ -43,7 +43,7 @@ export default function Search() {
             <button key={r.k + r.n} type="button" role="option" aria-selected={i === sel} onClick={() => go(r)}>
               <span><b>{r.n}</b><br /><small>{r.sub}</small></span><small>{r.k}</small>
             </button>
-          )) : <p className="note">Aucun résultat pour « {q} »</p>}
+          )) : <p className="note">Aucun résultat pour « {q} ». Essaie le nom d'une équipe, d'un joueur ou d'une compétition suivie. <a href="/competitions" onClick={() => setRes(null)}>Voir toutes les compétitions →</a></p>}
         </div>
       )}
     </div>
