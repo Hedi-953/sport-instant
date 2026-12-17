@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519883
 competition: NBA
 kickoff: '2026-12-16T01:00:00.000Z'
+equipes:
+  - "Cleveland Cavaliers"
+  - "San Antonio Spurs"
+score: 113-117
+etat: done
 empreinte: 9597551576b4
 suivi:
   etat: done

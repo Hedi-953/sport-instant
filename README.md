@@ -110,6 +110,13 @@ ajoute `SPORTMONKS_TOKEN` et `APISPORTS_KEY` (les mêmes valeurs que dans Vercel
 **Réglages** : `content/auto-articles.json` (sports et compétitions couverts, nombre maximum d'articles par passage,
 `"actif": false` pour tout couper).
 
+**Articles longs (6-7 min) pour les grandes affiches** : ajoute aussi le secret `ANTHROPIC_API_KEY`
+(clé créée sur console.anthropic.com). Claude rédige alors environ 1 400 mots à partir des seules données du match
+pour les compétitions et équipes listées dans `grandes_affiches` (maximum 8 par passage, environ 0,15 € l'article).
+Un texte contenant des chiffres absents des données est écarté automatiquement. Sans la clé, les articles restent courts.
+
+**Images** : chaque article a une image de une générée par le site (`/api/og/article/<slug>`), sans photo extérieure.
+
 **Arrêter** : onglet « Actions » du dépôt > « Articles automatiques » > bouton « ... » > « Disable workflow ».
 « Enable workflow » pour reprendre. « Run workflow » lance un passage tout de suite.
 

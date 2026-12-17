@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508745
 competition: Euroleague
 kickoff: '2026-12-15T19:30:00.000Z'
+equipes:
+  - "Virtus Bologna"
+  - "Lyon-Villeurbanne"
+score: 96-83
+etat: done
 empreinte: c72e785ca085
 suivi:
   etat: done

@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508751
 competition: Euroleague
 kickoff: '2026-12-15T17:15:00.000Z'
+equipes:
+  - "Anadolu Efes"
+  - "Partizan Mozzart Bet"
+score: 89-76
+etat: done
 empreinte: 2fef5c60f98e
 suivi:
   etat: done

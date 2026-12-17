@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519877
 competition: NBA
 kickoff: '2026-12-15T01:00:00.000Z'
+equipes:
+  - "Dallas Mavericks"
+  - "Milwaukee Bucks"
+score: 119-104
+etat: done
 empreinte: 51e698df0279
 suivi:
   etat: done

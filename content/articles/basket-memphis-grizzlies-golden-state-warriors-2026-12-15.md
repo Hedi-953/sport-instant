@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519878
 competition: NBA
 kickoff: '2026-12-15T01:00:00.000Z'
+equipes:
+  - "Memphis Grizzlies"
+  - "Golden State Warriors"
+score: 135-129
+etat: done
 empreinte: c385334aa519
 suivi:
   etat: done

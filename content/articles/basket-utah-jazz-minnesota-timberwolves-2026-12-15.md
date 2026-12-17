@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519881
 competition: NBA
 kickoff: '2026-12-15T02:00:00.000Z'
+equipes:
+  - "Utah Jazz"
+  - "Minnesota Timberwolves"
+score: 115-119
+etat: done
 empreinte: 1a7509fa6436
 suivi:
   etat: done

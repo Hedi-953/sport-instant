@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519875
 competition: NBA
 kickoff: '2026-12-15T00:30:00.000Z'
+equipes:
+  - "Boston Celtics"
+  - "Washington Wizards"
+score: 134-103
+etat: done
 empreinte: c588b95756b4
 suivi:
   etat: done

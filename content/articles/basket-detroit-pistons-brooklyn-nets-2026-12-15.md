@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519873
 competition: NBA
 kickoff: '2026-12-15T00:00:00.000Z'
+equipes:
+  - "Detroit Pistons"
+  - "Brooklyn Nets"
+score: 106-108
+etat: done
 empreinte: bc1c828f9aae
 suivi:
   etat: done

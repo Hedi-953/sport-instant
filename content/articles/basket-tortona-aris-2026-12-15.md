@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-503598
 competition: Eurocup
 kickoff: '2026-12-15T18:30:00.000Z'
+equipes:
+  - "Tortona"
+  - "Aris"
+score: 86-104
+etat: done
 empreinte: 8f5eec105fc8
 suivi:
   etat: done

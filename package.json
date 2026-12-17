@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@supabase/supabase-js": "^2.45.0",
     "gray-matter": "^4.0.3",
     "marked": "^14.1.0",

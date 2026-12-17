@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508742
 competition: Euroleague
 kickoff: '2026-12-15T19:15:00.000Z'
+equipes:
+  - "Fenerbahce"
+  - "Hapoel Tel Aviv"
+score: 75-65
+etat: done
 empreinte: f83e38f572c5
 suivi:
   etat: done

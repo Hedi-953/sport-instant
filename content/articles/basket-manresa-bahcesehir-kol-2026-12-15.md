@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-503603
 competition: Eurocup
 kickoff: '2026-12-15T19:30:00.000Z'
+equipes:
+  - "Manresa"
+  - "Bahcesehir Kol."
+score: 65-77
+etat: done
 empreinte: 4e9b06894e3c
 suivi:
   etat: done

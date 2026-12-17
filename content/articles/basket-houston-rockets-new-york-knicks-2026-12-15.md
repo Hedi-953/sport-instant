@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519879
 competition: NBA
 kickoff: '2026-12-15T01:30:00.000Z'
+equipes:
+  - "Houston Rockets"
+  - "New York Knicks"
+score: 107-113
+etat: done
 empreinte: 0218c8ba83eb
 suivi:
   etat: done

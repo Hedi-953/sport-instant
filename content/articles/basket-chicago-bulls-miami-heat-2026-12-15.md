@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-519876
 competition: NBA
 kickoff: '2026-12-15T01:00:00.000Z'
+equipes:
+  - "Chicago Bulls"
+  - "Miami Heat"
+score: 120-125
+etat: done
 empreinte: 14b38e8acbe4
 suivi:
   etat: done

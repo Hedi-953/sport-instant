@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-503599
 competition: Eurocup
 kickoff: '2026-12-15T19:00:00.000Z'
+equipes:
+  - "Rostock"
+  - "Le Mans"
+score: 99-97
+etat: done
 empreinte: 49b05eae9607
 suivi:
   etat: done

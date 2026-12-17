@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508746
 competition: Euroleague
 kickoff: '2026-12-15T19:45:00.000Z'
+equipes:
+  - "Paris"
+  - "Olympiacos"
+score: 64-71
+etat: done
 empreinte: a2ae22bb6d6a
 suivi:
   etat: done

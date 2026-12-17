@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import matter from "gray-matter";
+import { isBig, writeLong } from "./long-article.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIR = path.join(ROOT, "content/articles");
@@ -186,7 +187,7 @@ export function asGameFacts(s, g) {
     return ph == null || pa == null ? null : [PERIOD_NAMES[s][i], ph, pa];
   }).filter(Boolean);
   return {
-    src: "API-Sports", id: `as-${slugify(s)}-${g.id}`, sport: s, comp: g.league?.name || s,
+    src: "API-Sports", id: `as-${slugify(s)}-${g.id}`, gid: g.id, lid: g.league?.id, season: g.league?.season, sport: s, comp: g.league?.name || s,
     pays: g.country?.name || "", journee: g.week ? String(g.week) : "",
     h: g.teams?.home?.name || "", a: g.teams?.away?.name || "",
     kickoff: new Date(g.date || g.timestamp * 1000).toISOString(),
@@ -244,6 +245,19 @@ async function otherFacts(days) {
     } catch (e) { console.warn(`${s} ignoré : ${e.message}`); }
   }
   return out;
+}
+
+// Compléments pour les articles longs du basket : stats des joueurs et des équipes, classement
+const BASKET = "v1.basketball.api-sports.io";
+const strip = o => JSON.parse(JSON.stringify(o, (k, v) => (/^(id|logo|image|photo|flag)$/.test(k) ? undefined : v)));
+async function basketExtras(m) {
+  const [players, teams, table] = await Promise.all([
+    asCall(BASKET, `games/statistics/players?id=${m.gid}`).catch(() => []),
+    asCall(BASKET, `games/statistics/teams?id=${m.gid}`).catch(() => []),
+    m.lid && m.season ? asCall(BASKET, `standings?league=${m.lid}&season=${m.season}`).catch(() => []) : [],
+  ]);
+  const rows = (Array.isArray(table) ? table.flat() : []).filter(r => [m.h, m.a].includes(r.team?.name));
+  return { stats_joueurs: strip(players).slice(0, 40), stats_equipes: strip(teams), classement: strip(rows) };
 }
 
 // ---------- Rédaction (uniquement à partir des faits) ----------
@@ -312,8 +326,9 @@ export function excerpt(m) {
   }
 }
 
-export function body(m, historique) {
+export function body(m, historique, long = null) {
   const out = [];
+  if (long) out.push(long);
   const when = `${longDate(m.kickoff)} à ${hourOf(m.kickoff)} (heure de Paris)`;
 
   if (m.sport === "Sport auto") {
@@ -326,7 +341,8 @@ export function body(m, historique) {
   } else {
     // Introduction selon l'avancement du match
     const p = phase(m);
-    if (p === "resultat") out.push(`${winnerSentence(m)}${/^\d+$/.test(m.journee) ? ` lors de la ${ord(+m.journee)} journée ${de(m.comp)}` : ` en ${m.comp}`}, ${longDate(m.kickoff)}.${m.mt ? ` À la pause, le score était de ${m.mt[0]}-${m.mt[1]}.` : ""}`);
+    if (long) { /* l'article long sert d'introduction */ }
+    else if (p === "resultat") out.push(`${winnerSentence(m)}${/^\d+$/.test(m.journee) ? ` lors de la ${ord(+m.journee)} journée ${de(m.comp)}` : ` en ${m.comp}`}, ${longDate(m.kickoff)}.${m.mt ? ` À la pause, le score était de ${m.mt[0]}-${m.mt[1]}.` : ""}`);
     else if (p === "direct") out.push(`Le match ${vs(m)} est en cours${m.score ? `, avec un score de ${m.score[0]}-${m.score[1]} au moment de cette mise à jour` : ""}. Cet article est complété à chaque nouveauté.`);
     else if (p === "off") out.push(`Le match ${vs(m)}, prévu ${when} en ${m.comp}, est ${m.etatTxt}.`);
     else out.push(`${m.h} reçoit ${m.a} ${when}, en ${m.comp}${m.journee && /^\d+$/.test(m.journee) ? ` (${ord(+m.journee)} journée)` : ""}.${m.compos ? " Les compositions officielles sont tombées." : ""}`);
@@ -412,35 +428,51 @@ export async function run() {
   if (!process.env.APISPORTS_KEY) console.log("Pas de clé APISPORTS_KEY : autres sports ignorés.");
   const known = existing();
   const now = stamp();
-  let written = 0, same = 0, skipped = 0;
+  let written = 0, same = 0, skipped = 0, longs = 0;
 
   for (const m of all) {
     if (written >= (CONF.max_par_passage || 40)) { console.log("Maximum d'articles par passage atteint."); break; }
     const old = known.get(m.id);
-    const facts = { ...m };
-    const empreinte = hash(facts);
-    if (old && old.data.empreinte === empreinte) { same++; continue; }       // rien de nouveau : on ne touche à rien
+    const { gid, lid, season, ...facts } = m;                                // identifiants techniques hors empreinte
+    const empreinte = hash(m.sport === "Football" ? { ...facts, season } : facts);
+    // Grande affiche récente déjà publiée en version courte : on la passe en version longue dès que la clé est là
+    const upgrade = old && !old.data.long && process.env.ANTHROPIC_API_KEY && isBig(m, CONF, norm) && phase(m) === "resultat" && Date.now() - new Date(m.kickoff) < 3 * 864e5;
+    if (old && old.data.empreinte === empreinte && !upgrade) { same++; continue; }   // rien de nouveau : on ne touche à rien
 
     if (m.sport === "Football" && m.etat !== "done") m.x = await footballExtras(m).catch(() => null);
     if (!worth(m, !!old)) { skipped++; console.log(`Pas assez de données : ${m.sport}, ${m.h} – ${m.a} (${m.etat})`); continue; }
 
+    // Grande affiche : article long rédigé par Claude à partir des données (si la clé est là)
+    let long = null;
+    if (longs < (CONF.grandes_affiches?.max_par_passage ?? 8) && isBig(m, CONF, norm) && ["resultat", "avant", "compos"].includes(phase(m))) {
+      if (m.sport === "Football" && !m.x) m.x = await footballExtras(m).catch(() => null);
+      if (m.sport === "Basket" && m.gid) m.x = await basketExtras(m).catch(() => null);
+      long = await writeLong(m, phase(m));
+      if (long) longs++;
+    }
+    if (upgrade && old.data.empreinte === empreinte && !long) { same++; continue; }  // passage en version longue raté : on réessaiera
     const cur = track(m);
-    const historique = [...(old?.data.historique || []), { quand: now, quoi: whatsNew(old?.data.suivi, cur, m) }];
+    const quoi = old && old.data.empreinte === empreinte && long ? "Analyse complète du match" : whatsNew(old?.data.suivi, cur, m);
+    const historique = [...(old?.data.historique || []), { quand: now, quoi }];
     const data = {
       title: title(m), sport: m.sport,
       date: old?.data.date ? String(old.data.date) : now.slice(0, 10),
       updated: now, excerpt: excerpt(m), colors: COLORS[m.sport] || COLORS.Football,
       auto: true, match_id: m.id, competition: m.comp, kickoff: m.kickoff,
+      // Pour l'image de une générée par le site (/api/og/article/<slug>)
+      equipes: m.sport === "Sport auto" ? [m.h, m.a].filter(Boolean) : [m.h, m.a], score: m.score ? m.score.join("-") : "", etat: m.etat,
+      ...(m.sport === "Sport auto" && m.classement?.[0] ? { vainqueur: m.classement[0][1] } : m.vainqueur ? { vainqueur: m.vainqueur } : {}),
       empreinte, suivi: cur, historique,
     };
     const file = old?.file || fileFor(m);
-    const text = matter.stringify(body(m, historique), data);
+    if (long) data.long = true;
+    const text = matter.stringify(body(m, historique, long), data);
     if (DRY) console.log(`\n=== ${file} ===\n${text}`);
     else fs.writeFileSync(path.join(DIR, file), text);
     console.log(`${old ? "Mis à jour" : "Créé"} : ${file} (${historique.at(-1).quoi})`);
     written++;
   }
-  console.log(`\n${all.length} matchs lus, ${written} articles écrits, ${same} inchangés, ${skipped} sans assez de données.`);
+  console.log(`\n${all.length} matchs lus, ${written} articles écrits (dont ${longs} longs), ${same} inchangés, ${skipped} sans assez de données.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {

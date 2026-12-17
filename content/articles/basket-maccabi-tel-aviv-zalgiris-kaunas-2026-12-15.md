@@ -11,6 +11,11 @@ auto: true
 match_id: as-basket-508743
 competition: Euroleague
 kickoff: '2026-12-15T17:00:00.000Z'
+equipes:
+  - "Maccabi Tel Aviv"
+  - "Zalgiris Kaunas"
+score: 77-93
+etat: done
 empreinte: 607c0cd30f57
 suivi:
   etat: done
