@@ -114,7 +114,8 @@ export function smFacts(f) {
     venue: f.venue?.name ? [f.venue.name, f.venue.city_name].filter(Boolean).join(", ") : "",
     tv: tvFrance(comp),
     events,
-    compos: lh.length >= 7 && la.length >= 7 ? { h: lh, a: la, fh: form(h.id), fa: form(a.id) } : null,
+    // Les compos officielles tombent environ 1 h avant le coup d'envoi : plus tôt, ce sont des compos probables
+    compos: lh.length >= 7 && la.length >= 7 && (f.starting_at_timestamp ? f.starting_at_timestamp * 1000 - Date.now() < 3 * 36e5 : true) ? { h: lh, a: la, fh: form(h.id), fa: form(a.id) } : null,
     stats,
   };
 }
