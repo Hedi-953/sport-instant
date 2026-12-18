@@ -1,11 +1,9 @@
 ---
-title: 'FC Bayern München – Werder Bremen : l''avant-match (Bundesliga)'
+title: FC Bayern München – Werder Bremen en direct (2-0)
 sport: Football
 date: '2026-12-17'
-updated: '2026-12-17T22:00+01:00'
-excerpt: >-
-  Bundesliga : FC Bayern München – Werder Bremen, vendredi 18 décembre à 20h30.
-  Au programme : le classement, les derniers face-à-face et les chaînes TV.
+updated: '2026-12-18T21:58+01:00'
+excerpt: 'Le match de Bundesliga est en cours : 2-0.'
 colors:
   - '#0d1b3d'
   - '#00d6b9'
@@ -13,12 +11,12 @@ auto: true
 match_id: sm-19735080
 competition: Bundesliga
 kickoff: '2026-12-18T19:30:00.000Z'
-empreinte: c7112fb4fcba
+empreinte: bc6717ee66c3
 suivi:
-  etat: next
-  score: ''
-  compos: false
-  evenements: 0
+  etat: live
+  score: 2-0
+  compos: true
+  evenements: 1
   horaire: '2026-12-18T19:30:00.000Z'
   stats: false
 historique:
@@ -26,8 +24,10 @@ historique:
     quoi: Publication avec les compositions
   - quand: '2026-12-17T22:00+01:00'
     quoi: Données du match mises à jour
+  - quand: '2026-12-18T21:58+01:00'
+    quoi: 'Coup d''envoi, Compositions officielles, Nouveaux faits de jeu'
 ---
-FC Bayern München reçoit Werder Bremen vendredi 18 décembre à 20h30 (heure de Paris), en Bundesliga (14e journée).
+Le match FC Bayern München – Werder Bremen est en cours, avec un score de 2-0 au moment de cette mise à jour. Cet article est complété à chaque nouveauté.
 
 ## La fiche du match
 
@@ -35,6 +35,18 @@ FC Bayern München reçoit Werder Bremen vendredi 18 décembre à 20h30 (heure d
 - Coup d'envoi : vendredi 18 décembre à 20h30 (heure de Paris)
 - Lieu : Allianz Arena, Munich
 - À la télévision en France : beIN Sports
+- Score provisoire : FC Bayern München 2-0 Werder Bremen
+- Score à la mi-temps : 1-0
+
+## Les faits marquants
+
+- 13' But : Luis Díaz (FC Bayern München), passe décisive de Alphonso Davies
+
+## Les compositions
+
+**FC Bayern München** (4-2-3-1) : Jonas Urbig, Josip Stanisic, Dayot Upamecano, Min-jae Kim, Alphonso Davies, Tom Bischof, Nathaniel Brown, Michael Olise, Lennart Karl, Luis Díaz, Serge Gnabry.
+
+**Werder Bremen** (3-5-1-1) : Karl Hein, Oskar Wójcik, Amos Pieper, Mick Schmetgens, Arthur, Ludovit Reis, Senne Lynen, Eren Dinkçi, Marco Grüll, Justin Njinmah, Niclas Füllkrug.
 
 ## Au classement
 
@@ -52,5 +64,6 @@ Avant ce match, FC Bayern München est 4e avec 26 points, Werder Bremen est 7e a
 
 - 17/12 à 00h22 : Publication avec les compositions
 - 17/12 à 22h00 : Données du match mises à jour
+- 18/12 à 21h58 : Coup d'envoi, Compositions officielles, Nouveaux faits de jeu
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
