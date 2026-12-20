@@ -2,7 +2,7 @@
 title: 'Brentford 1-4 Newcastle United : le résumé du match'
 sport: Football
 date: '2026-12-17'
-updated: '2026-12-19T21:05+01:00'
+updated: '2026-12-20T11:38+01:00'
 excerpt: Newcastle United bat Brentford 4 à 1 en Premier League.
 colors:
   - '#0d1b3d'
@@ -11,7 +11,7 @@ auto: true
 match_id: sm-19722051
 competition: Premier League
 kickoff: '2026-12-19T12:30:00.000Z'
-empreinte: 048c3a4884f0
+empreinte: 3e806d8de630
 suivi:
   etat: done
   score: 1-4
@@ -26,6 +26,8 @@ historique:
     quoi: Compositions officielles
   - quand: '2026-12-19T21:05+01:00'
     quoi: 'Score final : 1-4, Nouveaux faits de jeu, Statistiques du match'
+  - quand: '2026-12-20T11:38+01:00'
+    quoi: Données du match mises à jour
 ---
 Newcastle United bat Brentford 4 à 1 lors de la 16e journée de Premier League, samedi 19 décembre. À la pause, le score était de 1-1.
 
@@ -47,7 +49,7 @@ Newcastle United bat Brentford 4 à 1 lors de la 16e journée de Premier League,
 - 51' But : Harvey Barnes (Newcastle United), passe décisive de Jacob Ramsey
 - 57' But : Matías Fernández-Pardo (Newcastle United), passe décisive de Jacob Murphy
 
-Cartons jaunes : Joelinton (42'), Jacob Ramsey (47'), Nico González (62'), Yoane Wissa (85').
+Cartons jaunes : Joelinton (42'), Jacob Ramsey (48'), Nico González (62'), Yoane Wissa (86').
 
 ## Les statistiques
 
@@ -67,5 +69,6 @@ Cartons jaunes : Joelinton (42'), Jacob Ramsey (47'), Nico González (62'), Yoan
 - 17/12 à 22h00 : Publication
 - 19/12 à 11h31 : Compositions officielles
 - 19/12 à 21h05 : Score final : 1-4, Nouveaux faits de jeu, Statistiques du match
+- 20/12 à 11h38 : Données du match mises à jour
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
