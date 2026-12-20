@@ -1,11 +1,9 @@
 ---
-title: 'Nottingham Forest – Everton : l''avant-match (Premier League)'
+title: 'Nottingham Forest 2-1 Everton : le résumé du match'
 sport: Football
 date: '2026-12-18'
-updated: '2026-12-18T21:58+01:00'
-excerpt: >-
-  Premier League : Nottingham Forest – Everton, dimanche 20 décembre à 15h00. Au
-  programme : le classement, les derniers face-à-face et les chaînes TV.
+updated: '2026-12-20T21:31+01:00'
+excerpt: Nottingham Forest bat Everton 2 à 1 en Premier League.
 colors:
   - '#0d1b3d'
   - '#00d6b9'
@@ -13,19 +11,23 @@ auto: true
 match_id: sm-19722045
 competition: Premier League
 kickoff: '2026-12-20T14:00:00.000Z'
-empreinte: d68e01e48d14
+empreinte: 0c43c75e5a67
 suivi:
-  etat: next
-  score: ''
-  compos: false
-  evenements: 0
+  etat: done
+  score: 2-1
+  compos: true
+  evenements: 8
   horaire: '2026-12-20T14:00:00.000Z'
-  stats: false
+  stats: true
 historique:
   - quand: '2026-12-18T21:58+01:00'
     quoi: Publication
+  - quand: '2026-12-20T21:31+01:00'
+    quoi: >-
+      Score final : 2-1, Compositions officielles, Nouveaux faits de jeu,
+      Statistiques du match
 ---
-Nottingham Forest reçoit Everton dimanche 20 décembre à 15h00 (heure de Paris), en Premier League (16e journée).
+Nottingham Forest bat Everton 2 à 1 lors de la 16e journée de Premier League, dimanche 20 décembre. À la pause, le score était de 1-0.
 
 ## La fiche du match
 
@@ -33,17 +35,33 @@ Nottingham Forest reçoit Everton dimanche 20 décembre à 15h00 (heure de Paris
 - Coup d'envoi : dimanche 20 décembre à 15h00 (heure de Paris)
 - Lieu : The City Ground, Nottingham
 - À la télévision en France : Canal+
+- Score final : Nottingham Forest 2-1 Everton
+- Score à la mi-temps : 1-0
 
-## Au classement
+## Les faits marquants
 
-Avant ce match, Nottingham Forest est 14e avec 15 points, Everton est 13e avec 18 points.
+- 42' But : Dan Ndoye (Nottingham Forest), passe décisive de Nikola Milenković
+- 60' But : Liam Delap (Nottingham Forest), passe décisive de Ibrahim Sangaré
+- 75' But : Harrison Armstrong (Everton), passe décisive de James Garner
 
-## Les derniers face-à-face
+Cartons jaunes : James Garner (35'), Jordan Pickford (36'), Harrison Armstrong (63'), Ousmane Diomande (68'), Callum Hudson-Odoi (90+2').
 
-- 30/12/2025 : Nottingham Forest 0-2 Everton
-- 06/12/2025 : Everton 3-0 Nottingham Forest
-- 12/04/2025 : Nottingham Forest 0-1 Everton
-- 29/12/2024 : Everton 0-2 Nottingham Forest
-- 21/04/2024 : Everton 2-0 Nottingham Forest
+## Les statistiques
+
+| | Nottingham Forest | Everton |
+|---|---|---|
+| Possession | 47% | 53% |
+| Corners | 4 | 3 |
+
+## Les compositions
+
+**Nottingham Forest** (3-4-2-1) : Matz Sels, Jair Cunha, Nikola Milenković, Ousmane Diomande, Daniel Muñoz, Xaver Schlager, Ibrahim Sangaré, Luca Netz, Dan Ndoye, Morgan Gibbs-White, Liam Delap.
+
+**Everton** (4-2-3-1) : Jordan Pickford, Merlin Röhl, James Tarkowski, Jarrad Branthwaite, Vitaliy Mykolenko, James Garner, Hayden Hackney, Tyler Dibling, Kiernan Dewsbury-Hall, Tyrique George, Thierno Barry.
+
+## Historique des mises à jour
+
+- 18/12 à 21h58 : Publication
+- 20/12 à 21h31 : Score final : 2-1, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
