@@ -2,7 +2,7 @@
 title: 'FC Union Berlin 1-5 TSG Hoffenheim : le résumé du match'
 sport: Football
 date: '2026-12-18'
-updated: '2026-12-20T21:31+01:00'
+updated: '2026-12-21T13:42+01:00'
 excerpt: TSG Hoffenheim bat FC Union Berlin 5 à 1 en Bundesliga.
 colors:
   - '#0d1b3d'
@@ -11,7 +11,7 @@ auto: true
 match_id: sm-19735074
 competition: Bundesliga
 kickoff: '2026-12-20T16:30:00.000Z'
-empreinte: 76a78c2ecdd6
+empreinte: dc2983c525b0
 suivi:
   etat: done
   score: 1-5
@@ -26,6 +26,8 @@ historique:
     quoi: >-
       Score final : 1-5, Compositions officielles, Nouveaux faits de jeu,
       Statistiques du match
+  - quand: '2026-12-21T13:42+01:00'
+    quoi: Données du match mises à jour
 ---
 TSG Hoffenheim bat FC Union Berlin 5 à 1 lors de la 14e journée de Bundesliga, dimanche 20 décembre. À la pause, le score était de 0-3.
 
@@ -53,7 +55,7 @@ Cartons jaunes : Bambasé Conté (47'), Zeno Van Den Bosch (52'), András Schäf
 
 | | FC Union Berlin | TSG Hoffenheim |
 |---|---|---|
-| Possession | 37% | 63% |
+| Possession | 38% | 62% |
 | Corners | 5 | 4 |
 
 ## Les compositions
@@ -66,5 +68,6 @@ Cartons jaunes : Bambasé Conté (47'), Zeno Van Den Bosch (52'), András Schäf
 
 - 18/12 à 21h58 : Publication
 - 20/12 à 21h31 : Score final : 1-5, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
+- 21/12 à 13h42 : Données du match mises à jour
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
