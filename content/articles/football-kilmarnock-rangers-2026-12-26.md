@@ -1,11 +1,9 @@
 ---
-title: 'Kilmarnock – Rangers : l''avant-match (Premiership)'
+title: 'Kilmarnock 1-4 Rangers : le résumé du match'
 sport: Football
 date: '2026-12-24'
-updated: '2026-12-24T22:53+01:00'
-excerpt: >-
-  Premiership : Kilmarnock – Rangers, samedi 26 décembre à 18h45. Au programme :
-  le classement et les derniers face-à-face.
+updated: '2026-12-26T21:41+01:00'
+excerpt: Rangers bat Kilmarnock 4 à 1 en Premiership.
 colors:
   - '#0d1b3d'
   - '#00d6b9'
@@ -13,36 +11,58 @@ auto: true
 match_id: sm-19722705
 competition: Premiership
 kickoff: '2026-12-26T17:45:00.000Z'
-empreinte: 8f30d29cab9e
+empreinte: bb7fb9978e3e
 suivi:
-  etat: next
-  score: ''
-  compos: false
-  evenements: 0
+  etat: done
+  score: 1-4
+  compos: true
+  evenements: 7
   horaire: '2026-12-26T17:45:00.000Z'
-  stats: false
+  stats: true
 historique:
   - quand: '2026-12-24T22:53+01:00'
     quoi: Publication
+  - quand: '2026-12-26T21:41+01:00'
+    quoi: >-
+      Score final : 1-4, Compositions officielles, Nouveaux faits de jeu,
+      Statistiques du match
 ---
-Kilmarnock reçoit Rangers samedi 26 décembre à 18h45 (heure de Paris), en Premiership (20e journée).
+Rangers bat Kilmarnock 4 à 1 lors de la 20e journée de Premiership, samedi 26 décembre. À la pause, le score était de 0-2.
 
 ## La fiche du match
 
 - Compétition : Premiership
 - Coup d'envoi : samedi 26 décembre à 18h45 (heure de Paris)
 - Lieu : Rugby Park, Kilmarnock
+- Score final : Kilmarnock 1-4 Rangers
+- Score à la mi-temps : 0-2
 
-## Au classement
+## Les faits marquants
 
-Avant ce match, Kilmarnock est 12e avec 18 points, Rangers est 1er avec 45 points.
+- 6' But : Emmanuel Fernandez (Rangers)
+- 32' But : Ryan Naderi (Rangers), passe décisive de Nicolas Raskin
+- 56' But contre son camp : Cathal McCarthy (Rangers)
+- 70' But : Min-su Kim (Rangers), passe décisive de Djeidi Gassama
+- 75' But : Greg Kiltie (Kilmarnock), passe décisive de Robbie Deas
 
-## Les derniers face-à-face
+Cartons jaunes : Jamie Brandon (40'), Robbie Deas (81').
 
-- 10/10/2026 : Rangers 3-1 Kilmarnock
-- 04/02/2026 : Rangers 5-1 Kilmarnock
-- 06/12/2025 : Kilmarnock 0-3 Rangers
-- 26/10/2025 : Rangers 3-1 Kilmarnock
-- 26/02/2025 : Kilmarnock 2-4 Rangers
+## Les statistiques
+
+| | Kilmarnock | Rangers |
+|---|---|---|
+| Possession | 31% | 69% |
+| Corners | 7 | 13 |
+
+## Les compositions
+
+**Kilmarnock** (3-4-3) : Nico Mantl, MJ Kamson-Kamara, Cathal McCarthy, Robbie Deas, Jamie Brandon, Aaron Tshibola, Tom Lowery, Michael Schjönning-Larsen, Erik Ring, Joe Hugill, Greg Kiltie.
+
+**Rangers** (4-2-3-1) : Ivor Pandur, Dujon Sterling, Olwethu Makhanya, Emmanuel Fernandez, Tuur Rommens, Nicolas Raskin, Tochi Chukwuani, Badredine Bouanani, Min-su Kim, Djeidi Gassama, Ryan Naderi.
+
+## Historique des mises à jour
+
+- 24/12 à 22h53 : Publication
+- 26/12 à 21h41 : Score final : 1-4, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*

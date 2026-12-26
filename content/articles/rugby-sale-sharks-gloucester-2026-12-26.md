@@ -1,0 +1,34 @@
+---
+title: 'Sale Sharks 26-29 Gloucester : le résumé du match'
+sport: Rugby
+date: '2026-12-26'
+updated: '2026-12-26T21:41+01:00'
+excerpt: Gloucester bat Sale Sharks 29 à 26 en Premiership Rugby.
+colors:
+  - '#0d1b3d'
+  - '#ff6b5b'
+auto: true
+match_id: as-rugby-55072
+competition: Premiership Rugby
+kickoff: '2026-12-26T17:30:00.000Z'
+empreinte: 8b32aeba8b7b
+suivi:
+  etat: done
+  score: 26-29
+  compos: false
+  evenements: 0
+  horaire: '2026-12-26T17:30:00.000Z'
+  stats: false
+historique:
+  - quand: '2026-12-26T21:41+01:00'
+    quoi: Publication du résumé
+---
+Gloucester bat Sale Sharks 29 à 26 lors de la 8e journée de Premiership Rugby, samedi 26 décembre.
+
+## La fiche du match
+
+- Compétition : Premiership Rugby (England)
+- Coup d'envoi : samedi 26 décembre à 18h30 (heure de Paris)
+- Score final : Sale Sharks 26-29 Gloucester
+
+*Article rédigé automatiquement à partir des données officielles du match (API-Sports). Il est mis à jour quand il y a du nouveau.*
