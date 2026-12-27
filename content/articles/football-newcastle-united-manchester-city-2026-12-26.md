@@ -1,9 +1,9 @@
 ---
-title: Newcastle United – Manchester City en direct (0-1)
+title: 'Newcastle United 1-2 Manchester City : le résumé du match'
 sport: Football
 date: '2026-12-24'
-updated: '2026-12-26T21:41+01:00'
-excerpt: 'Le match de Premier League est en cours : 0-1.'
+updated: '2026-12-27T12:39+01:00'
+excerpt: Manchester City bat Newcastle United 2 à 1 en Premier League.
 colors:
   - '#0d1b3d'
   - '#00d6b9'
@@ -11,21 +11,23 @@ auto: true
 match_id: sm-19722035
 competition: Premier League
 kickoff: '2026-12-26T20:00:00.000Z'
-empreinte: 704cff5dbea1
+empreinte: 9c720672012b
 suivi:
-  etat: live
-  score: 0-1
+  etat: done
+  score: 1-2
   compos: true
-  evenements: 1
+  evenements: 4
   horaire: '2026-12-26T20:00:00.000Z'
-  stats: false
+  stats: true
 historique:
   - quand: '2026-12-24T22:53+01:00'
     quoi: Publication
   - quand: '2026-12-26T21:41+01:00'
     quoi: 'Coup d''envoi, Compositions officielles, Nouveaux faits de jeu'
+  - quand: '2026-12-27T12:39+01:00'
+    quoi: 'Score final : 1-2, Nouveaux faits de jeu, Statistiques du match'
 ---
-Le match Newcastle United – Manchester City est en cours, avec un score de 0-1 au moment de cette mise à jour. Cet article est complété à chaque nouveauté.
+Manchester City bat Newcastle United 2 à 1 lors de la 17e journée de Premier League, samedi 26 décembre. À la pause, le score était de 1-2.
 
 ## La fiche du match
 
@@ -33,12 +35,23 @@ Le match Newcastle United – Manchester City est en cours, avec un score de 0-1
 - Coup d'envoi : samedi 26 décembre à 21h00 (heure de Paris)
 - Lieu : St. James' Park, Newcastle upon Tyne
 - À la télévision en France : Canal+
-- Score provisoire : Newcastle United 0-1 Manchester City
-- Score à la mi-temps : 0-1
+- Score final : Newcastle United 1-2 Manchester City
+- Score à la mi-temps : 1-2
 
 ## Les faits marquants
 
 - 17' But : Erling Haaland (Manchester City), passe décisive de Josko Gvardiol
+- 41' But : Jacob Murphy (Newcastle United)
+- 44' But : Jérémy Doku (Manchester City), passe décisive de Erling Haaland
+
+Cartons jaunes : Rayan Cherki (90+8').
+
+## Les statistiques
+
+| | Newcastle United | Manchester City |
+|---|---|---|
+| Possession | 50% | 50% |
+| Corners | 6 | 4 |
 
 ## Les compositions
 
@@ -46,21 +59,10 @@ Le match Newcastle United – Manchester City est en cours, avec un score de 0-1
 
 **Manchester City** (4-2-3-1) : Gianluigi Donnarumma, Abdukodir Khusanov, Rúben Dias, Marc Guéhi, Josko Gvardiol, Ayyoub Bouaddi, Elliot Anderson, Antoine Semenyo, Enzo Fernández, Jérémy Doku, Erling Haaland.
 
-## Au classement
-
-Avant ce match, Newcastle United est 9e avec 25 points, Manchester City est 3e avec 31 points.
-
-## Les derniers face-à-face
-
-- 21/02/2026 : Manchester City 2-1 Newcastle United
-- 22/11/2025 : Newcastle United 2-1 Manchester City
-- 15/02/2025 : Manchester City 4-0 Newcastle United
-- 28/09/2024 : Newcastle United 1-1 Manchester City
-- 13/01/2024 : Newcastle United 2-3 Manchester City
-
 ## Historique des mises à jour
 
 - 24/12 à 22h53 : Publication
 - 26/12 à 21h41 : Coup d'envoi, Compositions officielles, Nouveaux faits de jeu
+- 27/12 à 12h39 : Score final : 1-2, Nouveaux faits de jeu, Statistiques du match
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*

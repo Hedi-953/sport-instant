@@ -2,7 +2,7 @@
 title: 'Hull City 1-1 Liverpool : le résumé du match'
 sport: Football
 date: '2026-12-24'
-updated: '2026-12-26T21:41+01:00'
+updated: '2026-12-27T12:39+01:00'
 excerpt: Hull City et Liverpool se quittent sur un match nul (1-1) en Premier League.
 colors:
   - '#0d1b3d'
@@ -11,7 +11,7 @@ auto: true
 match_id: sm-19722038
 competition: Premier League
 kickoff: '2026-12-26T17:30:00.000Z'
-empreinte: 4f7fa3d4a0e8
+empreinte: 349503bf2349
 suivi:
   etat: done
   score: 1-1
@@ -26,6 +26,8 @@ historique:
     quoi: >-
       Score final : 1-1, Compositions officielles, Nouveaux faits de jeu,
       Statistiques du match
+  - quand: '2026-12-27T12:39+01:00'
+    quoi: Données du match mises à jour
 ---
 Hull City et Liverpool se quittent sur un match nul (1-1) lors de la 17e journée de Premier League, samedi 26 décembre. À la pause, le score était de 0-1.
 
@@ -49,7 +51,7 @@ Cartons jaunes : Brooke Norton-Cuffy (38'), Regan Slater (77'), Milos Kerkez (82
 
 | | Hull City | Liverpool |
 |---|---|---|
-| Possession | 32% | 68% |
+| Possession | 31% | 69% |
 | Corners | 2 | 8 |
 
 ## Les compositions
@@ -62,5 +64,6 @@ Cartons jaunes : Brooke Norton-Cuffy (38'), Regan Slater (77'), Milos Kerkez (82
 
 - 24/12 à 22h53 : Publication
 - 26/12 à 21h41 : Score final : 1-1, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
+- 27/12 à 12h39 : Données du match mises à jour
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
