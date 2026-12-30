@@ -1,11 +1,9 @@
 ---
-title: 'Manchester United – Sunderland : l''avant-match (Premier League)'
+title: 'Manchester United 2-0 Sunderland : le résumé du match'
 sport: Football
 date: '2026-12-29'
-updated: '2026-12-29T01:53+01:00'
-excerpt: >-
-  Premier League : Manchester United – Sunderland, mercredi 30 décembre à 20h30.
-  Au programme : le classement, les derniers face-à-face et les chaînes TV.
+updated: '2026-12-30T23:42+01:00'
+excerpt: Manchester United bat Sunderland 2 à 0 en Premier League.
 colors:
   - '#0d1b3d'
   - '#00d6b9'
@@ -13,19 +11,23 @@ auto: true
 match_id: sm-19722026
 competition: Premier League
 kickoff: '2026-12-30T19:30:00.000Z'
-empreinte: db1f2c71d80b
+empreinte: aa55df601cff
 suivi:
-  etat: next
-  score: ''
-  compos: false
-  evenements: 0
+  etat: done
+  score: 2-0
+  compos: true
+  evenements: 10
   horaire: '2026-12-30T19:30:00.000Z'
-  stats: false
+  stats: true
 historique:
   - quand: '2026-12-29T01:53+01:00'
     quoi: Publication
+  - quand: '2026-12-30T23:42+01:00'
+    quoi: >-
+      Score final : 2-0, Compositions officielles, Nouveaux faits de jeu,
+      Statistiques du match
 ---
-Manchester United reçoit Sunderland mercredi 30 décembre à 20h30 (heure de Paris), en Premier League (18e journée).
+Manchester United bat Sunderland 2 à 0 lors de la 18e journée de Premier League, mercredi 30 décembre. À la pause, le score était de 1-0.
 
 ## La fiche du match
 
@@ -33,17 +35,33 @@ Manchester United reçoit Sunderland mercredi 30 décembre à 20h30 (heure de Pa
 - Coup d'envoi : mercredi 30 décembre à 20h30 (heure de Paris)
 - Lieu : Old Trafford, Manchester
 - À la télévision en France : Canal+
+- Score final : Manchester United 2-0 Sunderland
+- Score à la mi-temps : 1-0
 
-## Au classement
+## Les faits marquants
 
-Avant ce match, Manchester United est 17e avec 14 points, Sunderland est 15e avec 17 points.
+- 2' But : Marcus Rashford (Manchester United), passe décisive de Bryan Mbeumo
+- 25' Penalty manqué : Bruno Fernandes (Manchester United)
+- 67' But : Bruno Fernandes (Manchester United), passe décisive de Marcus Rashford
 
-## Les derniers face-à-face
+Cartons jaunes : Bryan Mbeumo (26'), Jocelin Ta Bi (32'), Luke Shaw (34'), Andrey Santos (58'), Luke O'Nien (64'), Amad Diallo (67'), Patrick Dorgu (83').
 
-- 09/05/2026 : Sunderland 0-0 Manchester United
-- 04/10/2025 : Manchester United 2-0 Sunderland
-- 09/04/2017 : Sunderland 0-3 Manchester United
-- 26/12/2016 : Manchester United 3-1 Sunderland
-- 13/02/2016 : Sunderland 2-1 Manchester United
+## Les statistiques
+
+| | Manchester United | Sunderland |
+|---|---|---|
+| Possession | 59% | 41% |
+| Corners | 1 | 5 |
+
+## Les compositions
+
+**Manchester United** (4-2-3-1) : Senne Lammens, Noussair Mazraoui, Harry Maguire, Luke Shaw, Patrick Dorgu, Andrey Santos, Kobbie Mainoo, Bryan Mbeumo, Youri Tielemans, Bruno Fernandes, Marcus Rashford.
+
+**Sunderland** (3-4-2-1) : Robin Roefs, Nordi Mukiele, Kevin Danso, Luke O'Nien, Trai Hume, Jules Ahoka, Noah Sadiki, Reinildo Mandava, Jocelin Ta Bi, Timur Tuterov, Wilson Isidor.
+
+## Historique des mises à jour
+
+- 29/12 à 01h53 : Publication
+- 30/12 à 23h42 : Score final : 2-0, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*

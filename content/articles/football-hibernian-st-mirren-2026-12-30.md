@@ -1,11 +1,9 @@
 ---
-title: 'Hibernian – St. Mirren : l''avant-match (Premiership)'
+title: 'Hibernian 1-0 St. Mirren : le résumé du match'
 sport: Football
 date: '2026-12-29'
-updated: '2026-12-29T01:53+01:00'
-excerpt: >-
-  Premiership : Hibernian – St. Mirren, mercredi 30 décembre à 20h45. Au
-  programme : le classement et les derniers face-à-face.
+updated: '2026-12-30T23:42+01:00'
+excerpt: Hibernian bat St. Mirren 1 à 0 en Premiership.
 colors:
   - '#0d1b3d'
   - '#00d6b9'
@@ -13,36 +11,54 @@ auto: true
 match_id: sm-19722701
 competition: Premiership
 kickoff: '2026-12-30T19:45:00.000Z'
-empreinte: c14d1b3fcf77
+empreinte: dd62462c0f2d
 suivi:
-  etat: next
-  score: ''
-  compos: false
-  evenements: 0
+  etat: done
+  score: 1-0
+  compos: true
+  evenements: 3
   horaire: '2026-12-30T19:45:00.000Z'
-  stats: false
+  stats: true
 historique:
   - quand: '2026-12-29T01:53+01:00'
     quoi: Publication
+  - quand: '2026-12-30T23:42+01:00'
+    quoi: >-
+      Score final : 1-0, Compositions officielles, Nouveaux faits de jeu,
+      Statistiques du match
 ---
-Hibernian reçoit St. Mirren mercredi 30 décembre à 20h45 (heure de Paris), en Premiership (21e journée).
+Hibernian bat St. Mirren 1 à 0 lors de la 21e journée de Premiership, mercredi 30 décembre. À la pause, le score était de 1-0.
 
 ## La fiche du match
 
 - Compétition : Premiership
 - Coup d'envoi : mercredi 30 décembre à 20h45 (heure de Paris)
 - Lieu : Easter Road Stadium, Edinburgh
+- Score final : Hibernian 1-0 St. Mirren
+- Score à la mi-temps : 1-0
 
-## Au classement
+## Les faits marquants
 
-Avant ce match, Hibernian est 11e avec 18 points, St. Mirren est 10e avec 21 points.
+- 10' But : Thibault Klidjé (Hibernian), passe décisive de Martin Boyle
 
-## Les derniers face-à-face
+Cartons jaunes : Henry Fieldson (79'), Alex Gogic (88').
 
-- 28/10/2026 : St. Mirren 1-1 Hibernian
-- 14/02/2026 : Hibernian 2-0 St. Mirren
-- 08/11/2025 : St. Mirren 0-3 Hibernian
-- 31/08/2025 : Hibernian 1-1 St. Mirren
-- 14/05/2025 : St. Mirren 2-2 Hibernian
+## Les statistiques
+
+| | Hibernian | St. Mirren |
+|---|---|---|
+| Possession | 53% | 47% |
+| Corners | 3 | 9 |
+
+## Les compositions
+
+**Hibernian** (4-2-3-1) : Raphael Sallinger, Josh Mulligan, Marko Ivezic, Jordan Obita, Adam Mayor, Miguel Chaiwa, Joe Newell, Callum Wright, Owen Elding, Martin Boyle, Thibault Klidjé.
+
+**St. Mirren** (5-3-2) : Jacob Chapman, Calvin Ramsay, Marcus Fraser, Richard King, Henry Fieldson, Declan John, Fraser Taylor, Alex Gogic, Ryan Carr, Nikolas Agrafiotis, Ismeal Kabia.
+
+## Historique des mises à jour
+
+- 29/12 à 01h53 : Publication
+- 30/12 à 23h42 : Score final : 1-0, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
