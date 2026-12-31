@@ -2,7 +2,7 @@
 title: 'Crystal Palace 0-2 AFC Bournemouth : le résumé du match'
 sport: Football
 date: '2026-12-29'
-updated: '2026-12-30T23:42+01:00'
+updated: '2026-12-31T23:31+01:00'
 excerpt: AFC Bournemouth bat Crystal Palace 2 à 0 en Premier League.
 colors:
   - '#0d1b3d'
@@ -11,12 +11,12 @@ auto: true
 match_id: sm-19722031
 competition: Premier League
 kickoff: '2026-12-30T19:30:00.000Z'
-empreinte: 21b8b4a7f2af
+empreinte: 7b5386ecd6a4
 suivi:
   etat: done
   score: 0-2
   compos: true
-  evenements: 8
+  evenements: 9
   horaire: '2026-12-30T19:30:00.000Z'
   stats: true
 historique:
@@ -26,6 +26,8 @@ historique:
     quoi: >-
       Score final : 0-2, Compositions officielles, Nouveaux faits de jeu,
       Statistiques du match
+  - quand: '2026-12-31T23:31+01:00'
+    quoi: Nouveaux faits de jeu
 ---
 AFC Bournemouth bat Crystal Palace 2 à 0 lors de la 18e journée de Premier League, mercredi 30 décembre. À la pause, le score était de 0-0.
 
@@ -43,7 +45,7 @@ AFC Bournemouth bat Crystal Palace 2 à 0 lors de la 18e journée de Premier Lea
 - 72' But : David Brooks (AFC Bournemouth)
 - 90+2' But sur penalty : Justin Kluivert (AFC Bournemouth)
 
-Cartons jaunes : James Hill (5'), Axel Disasi (13'), Daichi Kamada (26'), Ryan Christie (45+4'), Dean Henderson (90+3'), Chris Richards (90+5').
+Cartons jaunes : James Hill (5'), Axel Disasi (13'), Daichi Kamada (26'), Ryan Christie (45+4'), Marco Rose (62'), Dean Henderson (90+3'), Chris Richards (90+5').
 
 ## Les statistiques
 
@@ -62,5 +64,6 @@ Cartons jaunes : James Hill (5'), Axel Disasi (13'), Daichi Kamada (26'), Ryan C
 
 - 29/12 à 01h53 : Publication
 - 30/12 à 23h42 : Score final : 0-2, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
+- 31/12 à 23h31 : Nouveaux faits de jeu
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
