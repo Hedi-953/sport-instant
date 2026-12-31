@@ -2,7 +2,7 @@
 title: 'Ipswich Town 0-4 Chelsea : le résumé du match'
 sport: Football
 date: '2026-12-29'
-updated: '2026-12-30T23:42+01:00'
+updated: '2026-12-31T13:55+01:00'
 excerpt: Chelsea bat Ipswich Town 4 à 0 en Premier League.
 colors:
   - '#0d1b3d'
@@ -11,7 +11,7 @@ auto: true
 match_id: sm-19722027
 competition: Premier League
 kickoff: '2026-12-30T20:15:00.000Z'
-empreinte: 86389556dcce
+empreinte: dabc3fc193fc
 suivi:
   etat: done
   score: 0-4
@@ -26,6 +26,8 @@ historique:
     quoi: >-
       Score final : 0-4, Compositions officielles, Nouveaux faits de jeu,
       Statistiques du match
+  - quand: '2026-12-31T13:55+01:00'
+    quoi: Données du match mises à jour
 ---
 Chelsea bat Ipswich Town 4 à 0 lors de la 18e journée de Premier League, mercredi 30 décembre. À la pause, le score était de 0-1.
 
@@ -51,7 +53,7 @@ Cartons jaunes : Pep Chavarría (31'), Moisés Caicedo (53'), Abdul Fatawu (82')
 
 | | Ipswich Town | Chelsea |
 |---|---|---|
-| Possession | 34% | 66% |
+| Possession | 35% | 65% |
 | Corners | 1 | 8 |
 
 ## Les compositions
@@ -64,5 +66,6 @@ Cartons jaunes : Pep Chavarría (31'), Moisés Caicedo (53'), Abdul Fatawu (82')
 
 - 29/12 à 01h53 : Publication
 - 30/12 à 23h42 : Score final : 0-4, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
+- 31/12 à 13h55 : Données du match mises à jour
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*

@@ -2,7 +2,7 @@
 title: 'Newcastle United 2-2 Nottingham Forest : le résumé du match'
 sport: Football
 date: '2026-12-29'
-updated: '2026-12-30T23:42+01:00'
+updated: '2026-12-31T13:55+01:00'
 excerpt: >-
   Newcastle United et Nottingham Forest se quittent sur un match nul (2-2) en
   Premier League.
@@ -13,7 +13,7 @@ auto: true
 match_id: sm-19722025
 competition: Premier League
 kickoff: '2026-12-30T19:30:00.000Z'
-empreinte: 3995bcce94f7
+empreinte: 584241fb1803
 suivi:
   etat: done
   score: 2-2
@@ -28,6 +28,8 @@ historique:
     quoi: >-
       Score final : 2-2, Compositions officielles, Nouveaux faits de jeu,
       Statistiques du match
+  - quand: '2026-12-31T13:55+01:00'
+    quoi: Données du match mises à jour
 ---
 Newcastle United et Nottingham Forest se quittent sur un match nul (2-2) lors de la 18e journée de Premier League, mercredi 30 décembre. À la pause, le score était de 2-0.
 
@@ -59,7 +61,7 @@ Cartons jaunes : Liam Delap (23'), Malick Thiaw (39'), Nikola Milenković (72'),
 
 ## Les compositions
 
-**Newcastle United** (4-2-3-1) : Lukas Hornicek, Lewis Miley, Malick Thiaw, Dan Burn, Lewis Hall, Nico González, Jacob Ramsey, Jacob Murphy, Joe Willock, Harvey Barnes, Matías Fernández-Pardo.
+**Newcastle United** (4-2-3-1) : Lukas Hornicek, Lewis Miley, Malick Thiaw, Dan Burn, Lewis Hall, Jacob Ramsey, Nico González, Jacob Murphy, Joe Willock, Harvey Barnes, Matías Fernández-Pardo.
 
 **Nottingham Forest** (3-4-2-1) : Matz Sels, Jair Cunha, Nikola Milenković, Murillo, Neco Williams, James McAtee, Ibrahim Sangaré, Luca Netz, Dan Ndoye, Morgan Gibbs-White, Liam Delap.
 
@@ -67,5 +69,6 @@ Cartons jaunes : Liam Delap (23'), Malick Thiaw (39'), Nikola Milenković (72'),
 
 - 29/12 à 01h53 : Publication
 - 30/12 à 23h42 : Score final : 2-2, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
+- 31/12 à 13h55 : Données du match mises à jour
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*

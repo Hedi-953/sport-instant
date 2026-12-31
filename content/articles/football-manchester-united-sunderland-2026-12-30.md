@@ -2,7 +2,7 @@
 title: 'Manchester United 2-0 Sunderland : le résumé du match'
 sport: Football
 date: '2026-12-29'
-updated: '2026-12-30T23:42+01:00'
+updated: '2026-12-31T13:55+01:00'
 excerpt: Manchester United bat Sunderland 2 à 0 en Premier League.
 colors:
   - '#0d1b3d'
@@ -11,7 +11,7 @@ auto: true
 match_id: sm-19722026
 competition: Premier League
 kickoff: '2026-12-30T19:30:00.000Z'
-empreinte: aa55df601cff
+empreinte: 4ae13c8a0456
 suivi:
   etat: done
   score: 2-0
@@ -26,6 +26,8 @@ historique:
     quoi: >-
       Score final : 2-0, Compositions officielles, Nouveaux faits de jeu,
       Statistiques du match
+  - quand: '2026-12-31T13:55+01:00'
+    quoi: Données du match mises à jour
 ---
 Manchester United bat Sunderland 2 à 0 lors de la 18e journée de Premier League, mercredi 30 décembre. À la pause, le score était de 1-0.
 
@@ -44,7 +46,7 @@ Manchester United bat Sunderland 2 à 0 lors de la 18e journée de Premier Leagu
 - 25' Penalty manqué : Bruno Fernandes (Manchester United)
 - 67' But : Bruno Fernandes (Manchester United), passe décisive de Marcus Rashford
 
-Cartons jaunes : Bryan Mbeumo (26'), Jocelin Ta Bi (32'), Luke Shaw (34'), Andrey Santos (58'), Luke O'Nien (64'), Amad Diallo (67'), Patrick Dorgu (83').
+Cartons jaunes : Bryan Mbeumo (26'), Jocelin Ta Bi (32'), Luke Shaw (34'), Andrey Santos (58'), Luke O'Nien (64'), Amad Diallo (68'), Patrick Dorgu (83').
 
 ## Les statistiques
 
@@ -63,5 +65,6 @@ Cartons jaunes : Bryan Mbeumo (26'), Jocelin Ta Bi (32'), Luke Shaw (34'), Andre
 
 - 29/12 à 01h53 : Publication
 - 30/12 à 23h42 : Score final : 2-0, Compositions officielles, Nouveaux faits de jeu, Statistiques du match
+- 31/12 à 13h55 : Données du match mises à jour
 
 *Article rédigé automatiquement à partir des données officielles du match (Sportmonks). Il est mis à jour quand il y a du nouveau.*
